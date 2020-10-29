@@ -4,6 +4,7 @@ In order to make navigation in this wiki easier we have selected a few pages we 
 * [Setup and memory/CPU limits](./P2Rank-Setup)
 * [Model Training and Evaluation](./P2Rank-Model-Training-and-Evaluation)
 * [P2rank source code](https://github.com/rdk/p2rank)
+* [API](./PrankWeb-HTTP-API)
 
 [p2rank]: <https://github.com/rdk/p2rank> 
 [p2rank online (prankweb)]: <https://p2rank.cz/>
