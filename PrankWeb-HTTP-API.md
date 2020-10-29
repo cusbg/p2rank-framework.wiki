@@ -1,7 +1,7 @@
-In rest of this document ```{code}``` corresponds to either PDB code or ```{PDB Code}_{chains}```. Where ```{chains}``` is comma separated list of chains.
+In the rest of this document ```{code}``` corresponds to either PDB code or ```{PDB Code}_{chains}```. Where ```{chains}``` is comma-separated list of chains.
 
 ## Version 2
-```{database}``` is name of a databse, it depends on your deploy options. 
+```{database}``` is the name of the databse, it depends on your deploy options. 
 See definitions if ```task-runner``` directory in this repository.
 Some endpoints returns same/similar data as in version 1. 
 In such case an equivalent endpoint in version 1 is specified.
@@ -20,7 +20,7 @@ In such case an equivalent endpoint in version 1 is specified.
 
 ## Version 1
 ```{database}``` is either ```id``` or ```id_noconser```.
-You can not acess the resource directly you must first trigger the computation by acessing 
+You can not access the resource directly you must first trigger the computation by accessing 
 ```./analyze/{database}/{code}``` where you can read status from HTML code.
 
 | Endpoint      | Content type | Description | 
