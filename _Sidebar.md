@@ -6,7 +6,6 @@
   * [Custom Feature](./P2Rank-Custom-Feature)
   * [Deploy with Docker](./P2Rank-Deploy-Docker)
 * [PrankWeb](./PrankWeb-Home)
-  * [User guide](./PrankWeb-User-guide)
   * [Architecture](./PrankWeb-Architecture)
   * [HTTP API](./PrankWeb-HTTP-API)
   * [Deploy with Docker](./PrankWeb-Deploy-Docker)
