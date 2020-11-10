@@ -37,12 +37,12 @@ In the next step, all negative scores are replaced with 0.
 As you can see the conservation file has no information about *chain*. For this reason, a single conservation file needs to be provided for each chain. The chain is encoded in the file name. For example, file ```1a0qH.pdb.seq.fasta.hom.gz``` corresponds to PDB record *1a0q* and chain *H*.
 
 # Running the Default Model
-[p2rank] comes with a pre-trained conservation aware model.
+[p2rank] comes with a pre-trained conservation-aware model.
 We can use the following command to evaluate the *coach420* model using this model.
 ```
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label default-conservation -c .\p2rank\config\conservation -conservation_dir .\coach420\conservation\e5i1\scores
 ```
-We use a custom label default-conservation (```-label default-conservation```) to recognize the result files. This is needed if multiple experiments are run so that results of one experiment do not overwrite the results of the previous one. The label serves as the prefix of the results. The ```-c``` argument specifies the JSON configuration file for the conservation. Finally, we need to provide a path to directory with computed configurations (```-conservation_dir```).
+We use a custom label default-conservation (```-label default-conservation```) to recognize the result files. This is needed if multiple experiments are run so that the results of one experiment do not overwrite the results of the previous one. The label serves as the prefix of the results. The ```-c``` argument specifies the JSON configuration file for the conservation. Finally, we need to provide a path to directory with computed configurations (```-conservation_dir```).
 The conservation path is relative to the dataset definition file.
 
 You may also want to check ```./p2rank/test_output/eval_predict_coach420_default-conservation/run.log``` for any conservation-related errors. The log file also includes information about loading the conservation:
