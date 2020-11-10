@@ -93,7 +93,7 @@ We can train a new model using following command:
 In the command above we use *chen11* as the training dataset and *joined* dataset as the validation dataset. P2rank should use 4 threads. The random forest classifier consists of 200 trees with no depth limit (In the [p2rank article], the final default model has 200 trees, each grown with no depth limit using 6 features) Using a smaller number of trees speeds up the training process, but may cause sub-optimal performance. By default, p2rank would delete any trained model and keep only the evaluation scores. In order to preserve the model, we use ```-delete_models 0``` option. The last two commands specify that we run only one training cycle and that the random seed should be 42. Despite specifying the random seed the training process is not fully deterministic and repeated runs thus may provide slightly different results. 
 This command may take a little longer to execute. On i7-3632QM it takes about 30 minutes to finish.
 
-Result reported at the end of the script execution are computed on the evaluation dataset. As a next step, we take our new model and evaluate it on the *coach420* dataset. This can be easily done using the following command:
+The results reported at the end of the script execution are computed on the evaluation dataset. As a next step, we take our new model and evaluate it on the *coach420* dataset. This can be easily done using the following command:
 ```
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label our -model .\p2rank\test_output\traineval_chen11_joined\runs\seed.42\FastRandomForest.model
 ```
@@ -104,7 +104,7 @@ We add ```-label our``` that will prefix the output in the ```.\p2rank\test_outp
 | default model  | 71.6 | 77.1  |
 | our model      | 70.5 | 76.5  |
 
-As we can see the performance of our model is inferior to the default model. This may be caused by using bad selection of the seed value, lack of any hyper-parameter optimization, or just bad luck.
+As we can see the performance of our model is inferior to the default model. This may be due to poor selection of the seed value, lack of any hyper-parameter optimization, or just bad luck.
 
 [p2rank]: <https://github.com/rdk/p2rank>
 [p2rank article]: <https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0285-8>
