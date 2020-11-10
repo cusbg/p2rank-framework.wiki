@@ -65,8 +65,8 @@ results saved to directory [D:\Projects\protein-ligand-binding-site-prediction\p
  finished successfully in 0 hours 3 minutes 49.24 seconds
 ----------------------------------------------------------------------------------------------
 ```
-The table contains scores evaluating how well the model performed on the given dataset. 
-For the purpose of this guide, we will focus on *DCA (4.0)*. This metric is used in the [p2rank article], although [misspelled](https://github.com/rdk/p2rank/issues/30) as DCC. Roughly speaking the *DCA (4.0)* measure how much the predicted binding sites overlap with the real binding sites using 4 Ångström (Å) tolerance. However, there can be more sites predicted that there in fact are. For example, there may be 2 binding sites on the protein, and p2rank predicts 5. the *DCA (4.0) [0]* computes overlap using only the best 2 predictions, as there are only 2 real binding sites. *DCA (4.0) [2]* would use 4 predicted binding sites, i.e. we take the number of binding sites and add 2.
+The table contains scores evaluating how well the model performed on a given dataset. 
+For the purpose of this guide, we will focus on *DCA (4.0)*. This metric is used in the [p2rank article], although [misspelled](https://github.com/rdk/p2rank/issues/30) as DCC. Roughly speaking the *DCA (4.0)* measures how much the predicted binding sites overlap with the real binding sites using 4 Ångström (Å) tolerance. However, there can be more sites predicted than there in fact are. For example, there may be 2 binding sites on the protein, and p2rank predicts 5. the *DCA (4.0) [0]* computes overlap using only the best 2 predictions, as there are only 2 real binding sites. *DCA (4.0) [2]* would use 4 predicted binding sites, i.e. we take the number of binding sites and add 2.
 
 So from the output above, we got the following numbers:
 | DCA (4.0)      | n    | n + 2 |
@@ -75,7 +75,7 @@ So from the output above, we got the following numbers:
 | article        | 72.0 | 78.3  |
 
 You can also find the results in the ```p2rank/test_output/runs_pred.csv``` file.
-Note: The [results are not same](https://github.com/rdk/p2rank/issues/30) as in the [p2rank article], but they are close enough.
+Note: The [results are not the same](https://github.com/rdk/p2rank/issues/30) as in the [p2rank article], but they are close enough.
 
 # Training a New Model
 Although p2rank is provided with several pre-trained models, it also allows the user to train new models.
