@@ -75,6 +75,7 @@ So from the output above, we got the following numbers:
 | article        | 72.0 | 78.3  |
 
 You can also find the results in the ```p2rank/test_output/runs_pred.csv``` file.
+
 Note: The [results are not the same](https://github.com/rdk/p2rank/issues/30) as in the [p2rank article], but they are close enough.
 
 # Training a New Model
