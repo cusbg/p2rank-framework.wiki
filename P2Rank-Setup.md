@@ -37,7 +37,7 @@ You can also provide p2rank with more memory, but 8G is sufficient to run basic 
 
 ## CPU utilization
 By default, p2rank tries to employ all available CPU cores.
-While this lead to the shortest execution times it makes the computer unusable for other tasks.
+While this leads to the shortest execution times it makes the computer unavailable for other tasks.
 For this reason, it may be a good idea to limit the number of threads (CPU cores) p2rank should use.
 This can be done by using ```-threads``` command-line argument followed up with the number of threads.
 For the purpose of this tutorial, we will be using 4 threads i.e. ```-threads 4```, but feel free to
