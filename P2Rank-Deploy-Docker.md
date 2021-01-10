@@ -4,7 +4,7 @@ It is possible to utilize [prankweb](https://github.com/cusbg/prankweb) Docker i
 * [Install Docker](https://docs.docker.com/get-docker/)
 
 ## Install
-* Create ```prankweb``` and navigate into this directory.
+* Create ```prankweb``` directory and navigate into it.
 * Clone git repository ```git clone https://github.com/cusbg/prankweb.git .```
 * Build docker image ```docker build --build-arg UID=$(id -u ${USER}) --build-arg GID=$(id -g ${USER}) -t p2rank -f p2rank-runtime/Dockerfile .```
 
