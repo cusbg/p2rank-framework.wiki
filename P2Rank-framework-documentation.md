@@ -1,0 +1,1 @@
+Documentation for the [P2Rank framework](https://github.com/cusbg/p2rank-framework). See the sidebar menu for navigating through the documentation. 
