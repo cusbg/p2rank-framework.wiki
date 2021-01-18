@@ -14,7 +14,7 @@ HSSP and Blast files. Following steps assumes you have all files ready in
 respectively.
 
 ## Install
-* Create ```/opt/p2rank-online``` and navigate into this directory.
-* Clone git repository ```git clone https://github.com/siret/p2rank-web.git .```
-* Run docker compose ```docker-compose -f docker-compose.yml up -d```
-* Now you should see p2rank website at ```http://localhost:8080```
+* Create ```/opt/prankweb``` and navigate into this directory.
+* Clone git repository ```git clone https://github.com/cusbg/prankweb.git .```
+* Run docker compose ```docker-compose -f docker-compose-local.yml up -d```
+* Now you should see p2rank website at ```http://localhost:8020```
