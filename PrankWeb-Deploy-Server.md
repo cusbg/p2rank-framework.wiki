@@ -1,8 +1,8 @@
-This page describes how is p2rank online deployed on our servers. 
+This page describes how is prankweb deployed on our servers. 
 
 ## Install
-* Follow steps as in [Docker deployment](./P2Rank-Online-Deploy-Docker), but do not run the docker compose.
-* Run docker compose ```docker-compose -f docker-compose.yml -f docker-compose-production.yml up -d```
+* Make sure all is ready as for [Install With Docker](./PrankWeb-Deploy-Docker).
+* Run docker compose ```docker-compose -f docker-compose-prankweb.yml up -d```.
 * [Install NginX](http://nginx.org/en/linux_packages.html#Ubuntu) on the host machine. 
 * Configure NginX to proxy to the Docker.
 ```
