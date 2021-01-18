@@ -6,7 +6,7 @@ It is possible to utilize [prankweb](https://github.com/cusbg/prankweb) Docker i
 ## Install
 * Create ```prankweb``` directory and navigate to it.
 * Clone git repository ```git clone https://github.com/cusbg/prankweb.git .```
-* Build docker image ```docker build --build-arg UID=$(id -u ${USER}) --build-arg GID=$(id -g ${USER}) -t p2rank -f p2rank-runtime/Dockerfile .```
+* Build docker image ```docker build --build-arg UID=$(id -u ${USER}) --build-arg GID=$(id -g ${USER}) -t p2rank -f runtime/Dockerfile .```
 
 ## Prepare conservation
 This step is optional, it is required only if you plan to use conservation.
