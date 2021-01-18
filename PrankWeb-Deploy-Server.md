@@ -2,6 +2,7 @@ This page describes how is prankweb deployed on our servers.
 
 ## Install
 * Make sure all is ready as for [Install With Docker](./PrankWeb-Deploy-Docker).
+* Prepare conservation data (BLAST database and HSSP), see [Install With Docker](./PrankWeb-Deploy-Docker) for more details.
 * Run docker compose ```docker-compose -f docker-compose-prankweb.yml up -d```.
 * [Install NginX](http://nginx.org/en/linux_packages.html#Ubuntu) on the host machine. 
 * Configure NginX to proxy to the Docker.
