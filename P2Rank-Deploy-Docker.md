@@ -53,7 +53,7 @@ cd /data/host
 ```
 And run p2rank for the PDB record with ID 2SRC.
 ```
-python3 /opt/p2rank-runtime/run_p2rank.py --pdb 2SRQ --output ./2SRC-from-remote --conservation
+python3 /opt/prankweb-runtime/run_p2rank.py --pdb 2SRQ --output ./2SRC-from-remote --conservation
 ```
 The argument ```--conservation``` is optional.
 
@@ -72,7 +72,7 @@ cd /data/host
 ```
 In this directory you can see your file, so start p2rank.
 ```
-python3 /opt/p2rank-runtime/run_p2rank.py --pdb-file 2SRC.pdb --output ./2SRC-from-local --conservation
+python3 /opt/prankweb-runtime/run_p2rank.py --pdb-file 2SRC.pdb --output ./2SRC-from-local --conservation
 ```
 The argument ```--conservation``` is optional.
 
