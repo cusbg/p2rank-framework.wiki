@@ -3,6 +3,9 @@ While this option can be used to run PrankWeb on server as well, we recommend us
 
 The PrankWeb [consists of several components](./PrankWeb-Architecture).
 As a results it is possible to deploy only some components.
+In fact the recommended approach is to use Docker to run the whole environment.
+On the developer machine we suggest to prepare data/command to run particular component in isolation.
+
 In rest of this page, we describe how to deploy selected components in a standalone mode and how multiple components can be connected.
 Please keep in mind, that this setup requires manual modification of some files in the repository.
 
