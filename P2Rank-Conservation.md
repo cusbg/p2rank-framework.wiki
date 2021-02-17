@@ -15,7 +15,7 @@ Example of the structure of the conservation file is as follows (lines starting 
 # /tmp/msa8880677536751254144.fasta -- js_divergence - window_size: 3 - background: blosum62 - seq. weighting: True - gap penalty: 1 - normalized: False
 # align_column_number	score	column
 
-0	-1000.00000	TKT-T-KTSTT----E-TTNKDT-D-K-NTT-EDTT-D-TSD--TS---------TTNS---TTTNNSKTTTT-TTK-DT---TTNTTT
+0	-1000.00000	-KT-T-KTSTT----E-TTNKDT-D-K-NTT-EDTT-D-TSD--TS---------TTNS---TTTNNSKTTTT-TTK-DT---TTNTTT
 1	0.32670	TILFL-ILILL----V-TLLLIVFILI-LII-LIIIIIITIIFVIV-MMMFFL-LLLIL-I-TLVLLIILITL-LFV-IL--ILLLVTI
 2	0.43770	FFFLFFFFAFFF-V-L-FFVVVFLVVF-VFFFIVYFVVVFVVLLFV-FLYVVV-VFFVFYV-FFFYVAFFFVF-FFV-VFF-VFFVVFY
 3	0.52723	VVVVVVVVMVVV-I-V-VVIVVVVVVVVIVVVVVVVVIIVVVVLVL-IIVVVV-VVVIVIV-VIVLIIVTVLV-VVV-VVV-VIVVLVV
@@ -26,7 +26,6 @@ The p2rank will extract only the position, score, and AA code (the list of AA co
 
 | index | score   | letter |
 | ----- | ------- | ------ |
-| 0     | -1000   | T |
 | 1     | 0.32670 | T |
 | 2     | 0.43770 | F |
 | 3     | 0.52723 | V |
