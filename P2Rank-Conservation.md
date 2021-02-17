@@ -32,8 +32,8 @@ The p2rank will extract only the position, score, and AA code (the list of AA co
 | 4     | 0.58142 | A |
 
 As you can see the first row with score -1000.00000 is not used.
-Nevertheless, it is still loaded by p2rank, but the negative value is replaced with zero.
-Next, the value is ignored as it corresponds to a gap, represented by '-' in the file above.
+Nevertheless, it is still loaded by p2rank, [but the negative value is replaced with zero](https://github.com/rdk/p2rank/blob/develop/src/main/groovy/cz/siret/prank/features/implementation/conservation/ConservationScore.groovy#L100).
+Next, the [value is ignored](https://github.com/rdk/p2rank/blob/develop/src/main/groovy/cz/siret/prank/features/implementation/conservation/ConservationScore.groovy#L101) as it corresponds to a gap, represented by '-' in the file above.
 
 As you can see the conservation file has no information about *chain*. For this reason, a single conservation file needs to be provided for each chain. The chain is encoded in the file name. For example, file ```1a0qH.pdb.seq.fasta.hom.gz``` corresponds to PDB record *1a0q* and chain *H*.
 
