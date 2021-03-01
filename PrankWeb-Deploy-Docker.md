@@ -23,6 +23,6 @@ In this case the data are stored using Docker named volume, conservation is not 
 
 Steps:
 * Create ```/opt/prankweb``` and navigate into this directory. 
-* Clone git repository ```git clone https://github.com/cusbg/pr
+* Clone git repository ```git clone https://github.com/cusbg/prankweb.git .```
 * Run docker compose ```docker-compose -f docker-compose-local.yml up -d```
 * Now you should see prankweb website at ```http://localhost:8020```
