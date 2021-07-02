@@ -3,7 +3,7 @@ What are you going to learn here:
 * train and evaluate a new p2rank model with conservation
 
 # Prerequisities
-You should have [p2rank] installed and have relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
+You should have [p2rank] 2.3 installed and have relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
 All commands must be run from the directory created in the setup guide.
 You should also know [how to train and evaluate a model without conservation](./P2Rank-Model-Training-and-Evaluation/_edit).
 
@@ -41,9 +41,9 @@ As you can see the conservation file has no information about *chain*. For this 
 [p2rank] comes with a pre-trained conservation-aware model.
 We can use the following command to evaluate the *coach420* model using this model.
 ```
-.\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label default-conservation -c .\p2rank\config\conservation -conservation_dir .\coach420\conservation\e5i1\scores
+.\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label default-conservation -c .\p2rank\config\conservation -conservation_dirs .\coach420\conservation\e5i1\scores
 ```
-We use a custom label default-conservation (```-label default-conservation```) to recognize the result files. This is needed if multiple experiments are run so that the results of one experiment do not overwrite the results of the previous one. The label serves as the prefix of the results. The ```-c``` argument specifies the JSON configuration file for the conservation. Finally, we need to provide a path to directory with computed configurations (```-conservation_dir```).
+We use a custom label default-conservation (```-label default-conservation```) to recognize the result files. This is needed if multiple experiments are run so that the results of one experiment do not overwrite the results of the previous one. The label serves as the prefix of the results. The ```-c``` argument specifies the JSON configuration file for the conservation. Finally, we need to provide a path to directory with computed configurations (```-conservation_dirs```).
 The conservation path is relative to the dataset definition file.
 
 You may also want to check ```./p2rank/test_output/eval_predict_coach420_default-conservation/run.log``` for any conservation-related errors. The log file also includes information about loading the conservation:
@@ -73,13 +73,13 @@ Now we are ready to train a new model. [p2rank] can be configured using a wide r
 
 A new model can be trained using the following command:
 ```
-.\p2rank\prank.bat traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -threads 4 -rf_trees 200 -delete_models 0 -loop 1 -seed 42  -c .\p2rank\config\conservation -label conservation -conservation_dir .\..\conservation
+.\p2rank\prank.bat traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -threads 4 -rf_trees 200 -delete_models 0 -loop 1 -seed 42  -c .\p2rank\config\conservation -label conservation -conservation_dirs .\..\conservation
 ```
 The conservation path is relative to the dataset definition file. On i7-3632QM it takes about 30 minutes to finish.
 
 Next, we can evaluate our newly trained model on the *coach420* dataset using command:
 ```
-.\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label conservation -model .\p2rank\test_output\traineval_chen11_joined_conservation\runs\seed.42\FastRandomForest.model -c .\p2rank\config\conservation -conservation_dir .\coach420\conservation\e5i1\scores
+.\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label conservation -model .\p2rank\test_output\traineval_chen11_joined_conservation\runs\seed.42\FastRandomForest.model -c .\p2rank\config\conservation -conservation_dirs .\coach420\conservation\e5i1\scores
 ```
 As you can notice the command is almost the same as for running the default conservation model, the only 
 the difference is that we specify a custom model file.
@@ -92,8 +92,24 @@ For my run, I got the following results:
 | p2rank default conservation | 73.4 | 78.1 |
 | our conservation   | 72.8 | 76.7  |
 
-# Conservation File Directory
-p2rank can load conservation files from the provided directory specified using the ```-conservation_dir``` argument. Alternatively, if no directory is set, p2rank [will look](https://github.com/rdk/p2rank/issues/33) for the conservation files in the same directory where the structure files are located.
+# Conservation File Directories
+P2Rank can load conservation files from the provided directory specified using the ```-conservation_dirs path/to/dir``` argument. 
+You can specify multiple conservation directories using ```-conservation_dirs "(path/to/dir1, path/to/dir2)"``` syntax.
+Alternatively, if no directory is set, p2rank [will look](https://github.com/rdk/p2rank/issues/33) for the conservation files in the same directory where the structure files are located.
+
+## Conservation File Names
+For each chain in each protein P2Rank will look for conservation score file named ```{base_protein_file_name}(_){chain_code}.(***).hom(.gz)``` in all conservation directories.
+Example of valid conservation score file names for pdb file `1a0q.pdb` and chain `H`:
+
+* `1a0q_H.hom`
+* `1a0q_H.hom.gz` 
+* `1a0q_H.whatever.hom`
+* `1a0q_H.whatever.hom.gz`
+* `1a0qH.whatever.hom`
+* `1a0qH.hom`
+
+
+# Links
 
 [p2rank]: <https://github.com/rdk/p2rank>
 [p2rank article]: <https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0285-8>

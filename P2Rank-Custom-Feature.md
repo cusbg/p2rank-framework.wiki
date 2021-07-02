@@ -2,7 +2,7 @@ What are you going to learn here:
 * How to employ a custom feature in p2rank without changing p2rank source code
 
 # Prerequisities
-You should have [p2rank] installed and relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
+You should have [p2rank] 2.3 installed and relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
 All commands must be run from the directory created in the setup guide.
 You should also know [how to train and evaluate a model without conservation](./P2Rank-Model-Training-and-Evaluation).
 You also need to be able to compute your feature on a per level-residue basis, i.e. to have a value for every residue of the molecule.
@@ -45,9 +45,9 @@ In order to use the *csv_file_atom_feature* you must specify the name of the fea
 
 A new model can be trained using following command:
 ```
-traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -extra_features 'csv_file_atom_feature' -csv_file_feature_directories ',.\custom-feature,'
+traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -features 'csv_file_atom_feature' -csv_file_feature_directories ',.\custom-feature,'
 ```
-but, keep in mind that this will override all *extra_features* see in the configuration file, you may thus need to list all options there. Alternatively, you can add *csv_file_atom_feature* directly into the configuration file.
+but, keep in mind that this will override all *features* see in the configuration file, you may thus need to list all options there. Alternatively, you can add *csv_file_atom_feature* directly into the configuration file.
 
 The *-csv_file_feature_directories* is used to specify directories where to search for CSV files. The argument is a comma-separated list of paths. 
 
