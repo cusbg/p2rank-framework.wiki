@@ -2,6 +2,9 @@ What are you going to learn here:
 * use a model with conservation
 * train and evaluate a new p2rank model with conservation
 
+# Disclaimer
+**This tutorial provides a general introduction to using evolutionary conservation as a feature in P2Rank. It was mostly written before the HMMER-based conservation calculation pipeline (which is currently utilized by PrankWeb) was developed. While most of the information provided here is still relevant, specific commands may differ when the HMMER-based pipeline is used (particularly commands related to training a model). In any case, users wishing to train and use conservation-aware models are advised to check out the [updated tutorial for training models utilizing the HMMER-based pipeline](./Training-a-new-model-utilizing-a-HMMER-based-conservation-pipeline) which may present more up-to-date information.**
+
 # Prerequisities
 You should have [p2rank] 2.3 installed and have relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
 All commands must be run from the directory created in the setup guide.
