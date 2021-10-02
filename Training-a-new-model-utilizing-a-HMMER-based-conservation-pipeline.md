@@ -164,7 +164,7 @@ This model yielded the highest values of the DCA\_4\_0 and DCA\_4\_2 metrics on 
 
 The table below compares the performance of the `default` (no conservation) and the old `conservation`-aware models with the model we have just trained and selected (`conservation_hmm`):
 
-| `default` | old `conservation` | `conservation_hmm`
+| | `default` | old `conservation` | `conservation_hmm` |
 --- | --- | --- | --- 
 DCA\_4\_0 | 0.702 | 0.737 | 0.747
 DCA\_4\_2 | 0.756 | 0.784 | 0.787
