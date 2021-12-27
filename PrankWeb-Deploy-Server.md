@@ -7,16 +7,32 @@ This page describes how is prankweb deployed on our servers.
 * [Install NginX](http://nginx.org/en/linux_packages.html#Ubuntu) on the host machine. 
 * Configure NginX to proxy to the Docker.
 ```
+
+# Allow proxy or larger files as the structures can be quite big.
+client_max_body_size 2M;
+
 location / {
+    # Return 503 if maintenance file exists.
+    if (-f $document_root/prankweb-maintenance) {
+        return 503;
+    }
+
     proxy_pass http://127.0.0.1:8080$uri$is_args$args;
-    proxy_set_header   Host             $host;
-    proxy_set_header   X-Real-IP        $remote_addr;
-    proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-    proxy_pass_request_headers      on;
-    proxy_connect_timeout       600s;
-    proxy_send_timeout          600s;
-    proxy_read_timeout          600s;
-    send_timeout                600s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_pass_request_headers on;
+
+    proxy_connect_timeout 600s;
+    proxy_send_timeout 600s;
+    proxy_read_timeout 600s;
+    send_timeout 600s;
+}
+
+# Specification of the maintenancefile.
+error_page 503 @maintenance;
+location @maintenance {
+    rewrite ^(.*)$ /prankweb-maintenance.html break;
 }
 ```
 
