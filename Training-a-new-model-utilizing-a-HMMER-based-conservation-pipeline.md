@@ -2,6 +2,8 @@ This page presents an updated (as of Sep 29, 2021/P2Rank version 2.3), step-by-s
 
 Before going over the commands below, users are advised to read the [model training and evaluation](./P2Rank-Model-Training-and-Evaluation) and [conservation feature](./P2Rank-Conservation) tutorials, as these provide a good introduction to the files and commands used in P2Rank model training. Nevertheless, some of the commands presented in these older tutorials may be out-of-date; users are thus advised to use the commands presented on this page and, if necessary, refer to the older tutorials only for additional information.
 
+**Update (February 16, 2022): Users may also wish to study the script [`model-training-updated.sh`](https://github.com/cusbg/p2rank-framework/blob/main/model-training-updated/model-training-updated.sh) with versions of the commands below updated for P2Rank version 2.4. The updated script also illustrates other topics, such as training of transformers and preparation of other types of P2Rank models.**
+
 # Prerequisites
 
 Create a new directory and download the files from the [`model-training/` directory](https://github.com/cusbg/p2rank-framework/tree/main/model-training) to it; then, change to the directory. The `
