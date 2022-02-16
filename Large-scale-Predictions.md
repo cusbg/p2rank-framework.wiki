@@ -163,7 +163,7 @@ This command is relatively fast and should finish within 24 hours.
 
 # AlphaFold DB
 
-AlphaFold DB downloads are split into multiple sections with different file structures; these instructions are thus split into the corresponding sections as well. Overall, the instructions are very similar or analogous to those for processing the PDB archive; only the major differences will thus be discussed.
+AlphaFold DB downloads are split into multiple sections with different file structures; these instructions are thus split into the corresponding sections as well. Overall, the instructions are very similar or analogous to those for processing the PDB archive; only the major differences will thus be discussed. **Please note that as AlphaFold DB is relatively new, its structure is prone to change. In particular, the filenames or URLs used below may no longer function and updated commands may thus need to be used.**
 
 ## Model organism proteomes (previously proteome-wide predictions)
 
@@ -247,3 +247,53 @@ Please note that the large-scale parallel conservation score calculations are no
 
 ## Swiss-Prot
 
+The Swiss-Prot predictions are again very similar to those above; the major difference is in how we download the dataset:
+```bash
+#!/bin/bash
+
+# Set up P2Rank
+cp ../p2rank_2.4-beta.3.tar.gz .
+tar xzf p2rank_2.4-beta.3.tar.gz
+rm p2rank_2.4-beta.3.tar.gz
+cd p2rank_2.4-beta.3/
+sed -i 's/2048m/16G/' prank
+rm -r config/ models/
+cp --recursive ../../model-training/p2rank_2.4-beta.3/config/ .
+cp --recursive ../../model-training/p2rank_2.4-beta.3/models/ .
+
+# Download the predicted structures
+mkdir datasets
+cd datasets/
+mkdir swissprot
+cd swissprot/
+wget -q https://ftp.ebi.ac.uk/pub/databases/alphafold/latest/swissprot_pdb_v2.tar
+tar xf swissprot_pdb_v2.tar
+rm swissprot_pdb_v2.tar
+cd ../
+for f in swissprot/*.pdb.gz
+do
+	echo ${f} >> swissprot.ds
+done
+
+# Extract sequences in FASTA format
+cd ../
+./prank analyze fasta-masked datasets/swissprot.ds -o datasets/fastas/ &> datasets/fastas.log
+
+# Find unique sequences and split them into chunks for parallel processing
+cd datasets/
+../../generate_chunks.py > chunks.log
+
+# Compute conservation scores for individual chunk sequences
+# ...
+
+# Unpack the conservation score files
+../../../PDBe-predictions/unpack_homs.py
+
+# Run the predictions
+mkdir predictions
+cd ../
+for configuration in alphafold_conservation_hmm alphafold
+do
+        ./prank eval-predict datasets/swissprot.ds -c ${configuration}.groovy -conservation_dirs homs/ -o datasets/predictions/${configuration}/ -threads 16 &> datasets/predictions/${configuration}.log
+done
+```
