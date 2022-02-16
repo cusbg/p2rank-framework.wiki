@@ -1,5 +1,7 @@
 This page provides tips for calculating P2Rank predictions for very large datasets, namely the entire Protein Data Bank (PDB) and the AlphaFold database (DB). Readers are expected to have familiarized themselves with performing small-scale predictions in the previous tutorials; usage of a UNIX-like operating system is assumed.
 
+The files described below can also be found [here](https://github.com/cusbg/p2rank-framework/tree/main/large-scale-predictions).
+
 # PDB
 
 We start in an empty directory; the `../p2rank_2.4-beta.3.tar.gz` file is the P2Rank release we are going to use for the predictions, and `../../model-training/p2rank_2.4-beta.3/config/` and `../../model-training/p2rank_2.4-beta.3/models/` are directories in which appropriate P2Rank configurations and models, respectively, are found (for example, if these were previously prepared for this purpose and are not yet present in the latest P2Rank release). We set up P2Rank:
