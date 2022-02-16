@@ -73,18 +73,92 @@ cd datasets/
 ../../generate_chunks.py > chunks.log
 ```
 
-# Compute conservation scores for individual chunk sequences
-# ...
+We now get to computing the conservation scores for individual chunk sequences. How you do this (*i.e.*, the specific commands) is completely dependent on the kind of computational infrastructure you are using. I was using [MetaCentrum](https://metavo.metacentrum.cz/en/index.html), so the instructions below are specific to it. First, I created an executable file `run_chunks.sh` in the `datasets/` directory with the following content:
+```bash
+#!/bin/bash
 
-# Unpack the conservation score files
+cd chunks/
+
+for chunk_number in $(seq 0 1 2451)
+do
+	cd chunk_${chunk_number}/
+	if [ ! -f conservation/sequence_99.fasta.conservation ]
+	then
+		cp ../../run_chunk.sh .
+		qsub -q @elixir-pbs.elixir-czech.cz run_chunk.sh
+	fi
+	cd ../
+done
+
+cd ../
+```
+This script copies and starts the job specified in the file `run_chunk.sh` with the following content:
+```bash
+#!/bin/bash
+#PBS -l select=1:ncpus=3:mem=8gb:scratch_local=30gb
+#PBS -l walltime=24:00:00
+
+export HMMER_DIR="/storage/praha1/home/davidjakubec/Apps/hmmer-3.3.2/bin/"
+
+COMPUTE_CONSERVATION_DIR="/storage/praha1/home/davidjakubec/Projects/P2Rank/PDBe-predictions/compute-conservation"
+
+cp ${COMPUTE_CONSERVATION_DIR}/uniref50.fasta ${SCRATCHDIR}/uniref50.fasta
+
+cd ${PBS_O_WORKDIR}
+
+mkdir -p conservation
+
+for sequence_number in $(seq 0 1 99)
+do
+	if [ ! -f conservation/sequence_${sequence_number}.fasta.conservation ]
+	then
+		mkdir -p ${SCRATCHDIR}/tmp
+		${COMPUTE_CONSERVATION_DIR}/compute-conservation.py sequence_${sequence_number}.fasta ${SCRATCHDIR}/uniref50.fasta ${SCRATCHDIR}/tmp/ conservation/sequence_${sequence_number}.fasta.conservation
+		rm -r ${SCRATCHDIR}/tmp/
+	fi
+done
+
+rm ${SCRATCHDIR}/uniref50.fasta
+```
+On MetaCentrum, I was able to run up to 600 jobs simultaneously and calculate the conservation scores for a dataset of about 350,000 sequences in about 5 days. However, **I highly recommend to exercise extreme caution (*i.e.*, paranoia) when utilizing large-scale computational infrastructures for mass parallel processing of your data. It is almost certain that some sequences will not be processed on the first attempt, due to, *e.g.*, machine crashing, disks being unavailable, limits being reached, or any other unforseeable reason. You will always have to identify cases which failed to finish and amend these somehow. Always perform sanity (*e.g.*, do all conservation score files have the same length as the corresponding sequence?) and completeness checks before retrieving and further processing your data!**
+
+It is now expected that all chunk sequences have had conservation scores calculated in the corresponding `chunks/` subdirectories. We now need to unpack these so that P2Rank can match them with the appropriate structure files. We use the following Python script (in an executable file named `unpack_homs.py` found in our starting directory) to do so:
+```python
+#!/usr/bin/env python3
+
+from glob import glob
+from os import mkdir
+from shutil import copy
+
+conservation_files = glob('chunks/chunk_*/conservation/*.conservation')
+
+fasta_file_to_pdb_chain_ids = dict()
+
+with open('chunks.log') as f:
+    for line in f:
+        fasta_file, pdb_chain_ids = line.strip().split()
+        fasta_file_to_pdb_chain_ids[fasta_file] = pdb_chain_ids.split(';')
+
+mkdir('homs')
+
+for conservation_file in conservation_files:
+    for pdb_chain_id in fasta_file_to_pdb_chain_ids[conservation_file.replace('/conservation', '').replace('.conservation', '')]:
+        copy(conservation_file, 'homs/{}.hom'.format(pdb_chain_id))
+```
+We now call the script:
+```bash
 ../../unpack_homs.py
+```
 
-# Run the predictions
+We are now finally ready to run the predictions:
+```bash
 mkdir predictions
 cd ../
 for configuration in conservation_hmm default
 do
         ./prank eval-predict datasets/pdb.ds -c ${configuration}.groovy -conservation_dirs homs/ -o datasets/predictions/${configuration}/ -threads 16 &> datasets/predictions/${configuration}.log
 done
+```
+This command is relatively fast and should finish within 24 hours.
 
 # AlphaFold DB
