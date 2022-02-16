@@ -162,3 +162,88 @@ done
 This command is relatively fast and should finish within 24 hours.
 
 # AlphaFold DB
+
+AlphaFold DB downloads are split into multiple sections with different file structures; these instructions are thus split into the corresponding sections as well. Overall, the instructions are very similar or analogous to those for processing the PDB archive; only the major differences will thus be discussed.
+
+## Model organism proteomes (previously proteome-wide predictions)
+
+The complete script for performing P2Rank predictions for this dataset looks like this:
+```bash
+#!/bin/bash
+
+# Set up P2Rank
+cp ../p2rank_2.4-beta.3.tar.gz .
+tar xzf p2rank_2.4-beta.3.tar.gz
+rm p2rank_2.4-beta.3.tar.gz
+cd p2rank_2.4-beta.3/
+sed -i 's/2048m/16G/' prank
+rm -r config/ models/
+cp --recursive ../../model-training/p2rank_2.4-beta.3/config/ .
+cp --recursive ../../model-training/p2rank_2.4-beta.3/models/ .
+
+# Download the predicted structures
+mkdir datasets
+cd datasets/
+for proteome_ID in $(cat ../../proteome_IDs)
+do
+	mkdir ${proteome_ID}
+	cd ${proteome_ID}/
+	wget -q http://ftp.ebi.ac.uk/pub/databases/alphafold/${proteome_ID}.tar
+	tar xf ${proteome_ID}.tar
+	rm ${proteome_ID}.tar
+	cd ../
+	for f in ${proteome_ID}/*.pdb.gz
+	do
+		echo ${f} >> alphafold.ds
+	done
+done
+
+# Extract sequences in FASTA format
+cd ../
+./prank analyze fasta-masked datasets/alphafold.ds -o datasets/fastas/ &> datasets/fastas.log
+
+# Find unique sequences and split them into chunks for parallel processing
+cd datasets/
+../../generate_chunks.py > chunks.log
+
+# Compute conservation scores for individual chunk sequences
+# ...
+
+# Unpack the conservation score files
+../../../PDBe-predictions/unpack_homs.py
+
+# Run the predictions
+mkdir predictions
+cd ../
+for configuration in alphafold_conservation_hmm alphafold
+do
+	./prank eval-predict datasets/alphafold.ds -c ${configuration}.groovy -conservation_dirs homs/ -o datasets/predictions/${configuration}/ -threads 16 &> datasets/predictions/${configuration}.log
+done
+```
+The major difference from the PDB predictions is how we download the dataset. For this purpose, we need an additional regular file named `proteome_IDs` in our starting directory with the following content:
+```UP000000437_7955_DANRE
+UP000000559_237561_CANAL
+UP000000589_10090_MOUSE
+UP000000625_83333_ECOLI
+UP000000803_7227_DROME
+UP000000805_243232_METJA
+UP000001450_36329_PLAF7
+UP000001584_83332_MYCTU
+UP000001940_6239_CAEEL
+UP000002195_44689_DICDI
+UP000002296_353153_TRYCC
+UP000002311_559292_YEAST
+UP000002485_284812_SCHPO
+UP000002494_10116_RAT
+UP000005640_9606_HUMAN
+UP000006548_3702_ARATH
+UP000007305_4577_MAIZE
+UP000008153_5671_LEIIN
+UP000008816_93061_STAA8
+UP000008827_3847_SOYBN
+UP000059680_39947_ORYSJ
+```
+Please note that the large-scale parallel conservation score calculations are not described in detail; these were performed as described above (of course, after modifying the appropriate files as necessary).
+
+## Swiss-Prot
+
