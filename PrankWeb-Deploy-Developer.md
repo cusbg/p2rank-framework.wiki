@@ -15,16 +15,18 @@ As this component is a configuration of Nginx, you need [Nginx](https://www.ngin
 ## Frontend
 This component has configuration in ```frontend/server/configuration.js```. 
 Besides the port the two other properties can be used to set data source.
-In order to run this component in standalone mode delete property ```task-runner-service``` and set property ```task-runner-directory``` to directory with data.
+In order to run this component in standalone mode you might delete the ```proxy-service``` property and set ```proxy-directory``` to directory with data. On the contrary, you may use the [running prankweb instance](https://prankweb.cz) as the ```proxy-service```.
 
-This directory should contains folder ```database``` with subdirectories for given task definitions. For example ```v1```, ```v1-conservation```, etc..
+If you are using ```proxy-directory```, the directory should contains folder ```database``` with subdirectories for given task definitions. For example ```v1```, ```v1-conservation```, etc..
 The content is the same as for ```\data\prankweb\task\database``` inside a Docker.
 
 Once the configuration is ready you can navigate into the ```frontend``` directory and install dependencies using:
 ```npm ci```
+
 Next you can run the frontend in development mode using:
 ```npm run dev```
-You can now open your browser on localhost and port from the configuration and you should see PrankWeb homepage.
+
+You can now open your browser on localhost and port from the configuration (default: [http://localhost:8075](http://localhost:8075)) and you should see PrankWeb homepage.
 
 ## Task-runner
 See instructions in [task-runner](https://github.com/skodapetr/task-runner) repository.
@@ -49,8 +51,8 @@ Can be executed and developed as described in [P2Rank](https://github.com/rdk/p2
 
 ## Frontend & Task-runner
 Take a look on how to run both components in standalone mode. 
-The next step is to update the configuration for frontend, where ```task-runner-service``` configuration property is set to the port used by task-runner. 
-The ```task-runner-directory``` can be removed.
+The next step is to update the configuration for frontend, where ```proxy-runner-service``` configuration property is set to the port used by task-runner. 
+The ```proxy-runner-directory``` can be removed.
 
 In the next step modify the paths in the template directory, or replace them with your dummy scripts.
 Once definitions are ready you can start task-runner, as described above. 
