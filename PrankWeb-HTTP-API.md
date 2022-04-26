@@ -2,7 +2,6 @@ In the rest of this document ```{code}``` corresponds to either PDB code or ```{
 
 ## Version 2
 ```{database}``` is the name of the databse, it depends on your deploy options. 
-See definitions if ```task-runner``` directory in this repository.
 Some endpoints returns same/similar data as in version 1. 
 In such case an equivalent endpoint in version 1 is specified.
 
