@@ -2,7 +2,7 @@ The p2rank online architecture is [different](https://docs.google.com/presentati
 
 The idea behind the design is to have several components with smaller responsibilities, rather than one big component. This should allow us to easily replace any component. Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component then a whole system.   The components can be grouped into several groups mainly: *web-api-gateway* and *web-runtime*.
 
-[[images/architecture.png]]
+[[images/architecture_v2.png]]
 
 ## web-api-gateway
 The web-api-gateway is responsible for handling incoming HTTP requests and serving all web application resources. In development mode, all this functionality can be covered by *frontend*. However, in production, we decide to use Nginx.  Reasons for using Nginx are:
@@ -11,16 +11,13 @@ The web-api-gateway is responsible for handling incoming HTTP requests and servi
  * We can use Nginx is more suitable as API gate (passing request) then NodeJs.
 
 ### API gateway
-Serves *frontend* and proxy request to *web-runtime*.
+Serves *frontend* and proxy request to *web-runtime*. The communication is done via Flower, RabbitMQ and Celery.
 
 ### frontend
 Frontend static files like images, CSS, HTML, JavaScript, etc. 
 
 ## web-runtime
-The web-runtime is responsible for executing p2rank and providing the result files. 
-
-### task-runner
-The [external component](https://github.com/skodapetr/task-runner) responsible for accepting HTTP request, executing tasks and serving output data. 
+The web-runtime is responsible for executing p2rank and providing the result files.
 
 ### execution script
 A single file component is responsible for running the task. The task is defined by a configuration and any user-provided files, the script is responsible for downloading any necessary content, selecting a chain, running conservation pipeline, and running p2rank itself.
