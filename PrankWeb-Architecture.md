@@ -2,7 +2,7 @@ The p2rank online architecture is [different](https://docs.google.com/presentati
 
 The idea behind the design is to have several components with smaller responsibilities, rather than one big component. This should allow us to easily replace any component. Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component then a whole system.   The components can be grouped into several groups mainly: *web-api-gateway* and *web-runtime*.
 
-[[images/architecture_v2.png]]
+[[images/architecture_v2.jpg]]
 
 ## web-api-gateway
 The web-api-gateway is responsible for handling incoming HTTP requests and serving all web application resources. In development mode, all this functionality can be covered by *frontend*. However, in production, we decide to use Nginx.  Reasons for using Nginx are:
