@@ -9,11 +9,11 @@ All commands must be run from the directory created in the setup guide.
 # Evaluation of Existing Model
 An existing model can be evaluated on a dataset using the ```eval-predict``` command.
 You can use p2rank to predict *coach420* and carry out evaluation using the following command (``p2rank`` on Linux):
-```console
+```shell
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4
 ```
 p2rank will now make predictions for all the proteins in the *coach420* dataset. Then, p2rank evaluates how good/bad the predictions are. After the command finishes you should see output similar to the following one:
-```console
+```shell
 tolerances:     [0]    [1]    [2]    [4]    [10]   [99]
 DCA(1.0)        20.4   22.7   24.1   26.0   26.2   26.2 
 DCA(2.0)        53.6   58.1   59.9   61.6   61.6   62.0 
@@ -86,7 +86,7 @@ For this purpose, we can utilize *chen11* and *joined* datasets.
 P2rank model utilizes a random forest classifier. As the random forest classifier is built over a number of decision trees, to train it, we need to specify the number of trees and the maximum size (depth) of a tree. The number of trees and maximum tree depth are examples of hyper-parameters. The hyper-parameters are not changed during training and validation phase and must be provided upfront. p2rank offers the possibility to optimize hyper-parameters but that is out of the scope of this guide.
 
 We can train a new model using following command:
-```console
+```shell
 .\p2rank\prank.bat traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -threads 4 -rf_trees 200 -delete_models 0 -loop 1 -seed 42
 ```
 
@@ -94,7 +94,7 @@ In the command above we use *chen11* as the training dataset and *joined* datase
 This command may take a little longer to execute. On i7-3632QM it takes about 30 minutes to finish.
 
 The results reported at the end of the script execution are computed on the evaluation dataset. As a next step, we take our new model and evaluate it on the *coach420* dataset. This can be easily done using the following command:
-```console
+```shell
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label our -model .\p2rank\test_output\traineval_chen11_joined\runs\seed.42\FastRandomForest.model
 ```
 We add ```-label our``` that will prefix the output in the ```.\p2rank\test_output``` so we can easily distinguish between the first and this run. Once the command is executed we can compare the results with the evaluation of the default model.
