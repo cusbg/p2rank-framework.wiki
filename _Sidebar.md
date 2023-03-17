@@ -10,7 +10,7 @@
 * PrankWeb
   * [Architecture](./PrankWeb-architecture)
   * [HTTP API](./PrankWeb-HTTP-API)
-  * [Deploy with Docker](./PrankWeb-deploy-with-docker)
+  * [Deploy with Docker](./PrankWeb-deploy-with-Docker)
   * [Deploy to Production](./PrankWeb-deploy-to-server)
   * [Deploy for Development](./PrankWeb-deploy-for-development)
   * [Import P2Rank predictions](./PrankWeb-import)
