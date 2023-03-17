@@ -43,7 +43,7 @@ As you can see the conservation file has no information about *chain*. For this 
 # Running the Default Model
 [p2rank] comes with a pre-trained conservation-aware model.
 We can use the following command to evaluate the *coach420* model using this model.
-```
+```shell
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label default-conservation -c .\p2rank\config\conservation -conservation_dirs .\coach420\conservation\e5i1\scores
 ```
 We use a custom label default-conservation (```-label default-conservation```) to recognize the result files. This is needed if multiple experiments are run so that the results of one experiment do not overwrite the results of the previous one. The label serves as the prefix of the results. The ```-c``` argument specifies the JSON configuration file for the conservation. Finally, we need to provide a path to directory with computed configurations (```-conservation_dirs```).
@@ -75,13 +75,13 @@ This can be done in a few steps:
 Now we are ready to train a new model. [p2rank] can be configured using a wide range of parameters and options. To make things easier we are going to re-use the default conservation configuration (```.\p2rank\config\conservation```).
 
 A new model can be trained using the following command:
-```
+```shell
 .\p2rank\prank.bat traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -threads 4 -rf_trees 200 -delete_models 0 -loop 1 -seed 42  -c .\p2rank\config\conservation -label conservation -conservation_dirs .\..\conservation
 ```
 The conservation path is relative to the dataset definition file. On i7-3632QM it takes about 30 minutes to finish.
 
 Next, we can evaluate our newly trained model on the *coach420* dataset using command:
-```
+```shell
 .\p2rank\prank.bat eval-predict .\datasets\coach420.ds -threads 4 -label conservation -model .\p2rank\test_output\traineval_chen11_joined_conservation\runs\seed.42\FastRandomForest.model -c .\p2rank\config\conservation -conservation_dirs .\coach420\conservation\e5i1\scores
 ```
 As you can notice the command is almost the same as for running the default conservation model, the only 
@@ -110,9 +110,6 @@ Example of valid conservation score file names for pdb file `1a0q.pdb` and chain
 * `1a0q_H.whatever.hom.gz`
 * `1a0qH.whatever.hom`
 * `1a0qH.hom`
-
-
-# Links
 
 [p2rank]: <https://github.com/rdk/p2rank>
 [p2rank article]: <https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0285-8>
