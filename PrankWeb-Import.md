@@ -4,12 +4,12 @@ This tutorial describes how to use pre-computed predictions in the webserver. Th
 
 We need p2rank runtime from docker image. To get there follow the [deploy tutorial](./P2Rank-Online-Deploy-Server) but do not run the docker compose command.
 Instead run the following command:
-```
+```shell
 docker run -v /data/p2rank-pdbe:/data/p2rank-pdbe --user=$(id -u ${USER}):$(id -g ${USER}) -it --rm p2rank-online_p2rank-web-runtime bash
 ```
 Where you replace the path of the mounted volume and user id (UID) to match your setup.
 Once you are inside a docker run the following command to transform the data:
-```
+```shell
 python3 import_p2rank_prediction.py \
     --input /data/p2rank-pdbe/p2rank-predictions/ \
     --output /data/p2rank-pdbe/prankweb/ \
