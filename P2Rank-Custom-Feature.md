@@ -1,5 +1,5 @@
 What are you going to learn here:
-* How to employ a custom feature in p2rank without changing p2rank source code
+* how to employ a custom feature in p2rank without changing p2rank source code
 
 # Prerequisities
 You should have [p2rank] 2.3 installed and relevant [datasets] downloaded (described in the [setup guide](./P2Rank-Setup)).
@@ -44,7 +44,7 @@ If the name of a column starts with ```#```, the column will be ignored.
 In order to use the *csv_file_atom_feature* you must specify the name of the feature columns and provide the directories where it should look for the CSV files. A single CSV corresponds to a single structure and the files can be located in different directories.
 
 A new model can be trained using following command:
-```
+```shell
 traineval -t .\datasets\chen11.ds -e .\datasets\joined.ds -features 'csv_file_atom_feature' -csv_file_feature_directories ',.\custom-feature,'
 ```
 but, keep in mind that this will override all *features* see in the configuration file, you may thus need to list all options there. Alternatively, you can add *csv_file_atom_feature* directly into the configuration file.
