@@ -1,101 +1,97 @@
-It is possible to utilize [prankweb](https://github.com/cusbg/prankweb) Docker image to run [p2rank](https://github.com/rdk/p2rank) locally.
+What are you going to learn here:
+* how to run [p2rank] locally using Docker image
 
 ## Prerequisities
 * [Install Docker](https://docs.docker.com/get-docker/)
+  You can check using command:
+  ```shell
+  docker info
+  ```
 
-## Install
-* Create ```prankweb``` directory and navigate to it.
-* Clone git repository ```git clone https://github.com/cusbg/prankweb.git .```
-* Build docker image ```docker build --build-arg UID=$(id -u ${USER}) --build-arg GID=$(id -g ${USER}) -t p2rank -f runtime/Dockerfile .```
+## Building from source
+* Clone git repository to empty directory.
+  ```shell
+  git clone https://github.com/cusbg/prankweb.git .
+  ```
+* Build executor-p2rank Docker image.
+  The image needs a user to run under. 
+  You can either use default user 5988:5988 or specify custom user.
+  If you plan to run under Linux you probably want to specify custom user.
+  If you plan to run under Windows the default user should work fine.
+  According to your decision choose one command from following.
+  ```shell
+  # With default user, recommended for Windows users.
+  docker build -t executor-p2rank -f ./executor-p2rank/Dockerfile .
+
+  # With custom user, recommended for Linux users.
+  docker build --build-arg UID=$(id -u ${USER}) --build-arg GID=$(id -g ${USER}) -t executor-p2rank -f ./executor-p2rank/Dockerfile .
+  ```
 
 ## Prepare conservation
 This step is optional, it is required only if you plan to use conservation.
-The conservation pipeline utilizes multiple sequence alignment (MSA).
-In order to compute MSA a BLAST database is required.
-By default, the following databases are used:
-* swissprot
-* uniprot50
-* uniprot90
-Those databases require around 100GB of free space. In order to prepare them, 
-run following command 
-```
-docker run -v {PATH-TO-DATABSE-DIRECTORY}:/data/conservation/blast-database --rm p2rank python3 /opt/conservation/prepare_database.py
-```
-where ```{PATH-TO-DATABSE-DIRECTORY}``` points to the directory where a BLAST database should be created on your machine. 
-Keep in mind, that there must be at least 100GB of free space. The directory should exist and the user must have write privileges.
+This tutorial is for HMMER based conservation pipeline.
+* First create a local directory where you can host conservation database.
+  You need around 30GB of free space.
+  We denote the absolute path to this directory as ```{PATH-TO-CONSERVATION-DIRECTORY}```.
+* Now you need to start p2rank Docker image:
+  ```bash
+  docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/hmm-based -it --rm executor-p2rank
+  ```
+  Now you are inside the container.
+* Run script to download the conservation database.
+  The command is going to download 9.2GB file, so please make sure you have stable and fast internet connection.
+  ```bash
+  /opt/hmm-based-conservation/download_database.py
+  ```
+* You may now exit the container using ```exit``` command.
+  Alternatively you can run some predictions.
 
 ## Run the p2rank docker
 Now you are ready to enter the p2rank Docker image. 
 The easiest way is to mount the current directory into docker, so the local data can be shared between the Docker container and your host computer.
-You can start the Docker image using the following command:
-```
-docker run -v $(pwd):/data/host -it --rm p2rank bash
-```
-If you want to use conservation use the following command instead:
-```
-docker run -v {PATH-TO-DATABSE-DIRECTORY}:/data/conservation/blast-database -v $(pwd):/data/host -it --rm p2rank bash
-```
-You can find your data in ```/data/host``` directory inside the docker. 
-Use the following command to terminate the container:
-```
-exit
-```
+Select and execute one of following command:
+```bash
+# To run without conservation.
+docker run -v $(pwd):/data/host -it --rm executor-p2rank
 
+# To run with conservation.
+docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/hmm-based -v $(pwd):/data/host -it --rm executor-p2rank 
+```
+You can find your data in ```/data/host``` directory inside the Docker.
+It you are running from Linux, keep in mind that file system access right are in place.
 
-## How To: Run p2rank for a molecule with a specified PDB ID
-Start the docker using:
-```
-docker run -v {PATH-TO-DATABSE-DIRECTORY}:/data/conservation/blast-database -v $(pwd):/data/host -it --rm p2rank bash
-```
-Now we are inside the Docker container, so first, we navigate to the shared directory.
-```
-cd /data/host
-```
-And run p2rank for the PDB record with ID 2SRC.
-```
-python3 /opt/prankweb-runtime/run_p2rank.py --pdb 2SRQ --output ./2SRC-from-remote --conservation
-```
-The argument ```--conservation``` is optional.
+You may now proceed with running predictions as described in following sections.
+Once you are done, you can exit the container using ```exit``` command.
 
-## How To: Run p2rank for a local PDB file
-First, download the structure to the current directory in the host machine.
-```
-wget https://files.rcsb.org/download/2SRC.pdb
-```
-Start the docker using:
-```
-docker run -v {PATH-TO-DATABSE-DIRECTORY}:/data/conservation/blast-database -v $(pwd):/data/host -it --rm p2rank bash
-```
-Now we are inside the Docker container, so first, we navigate to the shared directory.
-```
-cd /data/host
-```
-In this directory you can see your file, so start p2rank.
-```
-python3 /opt/prankweb-runtime/run_p2rank.py --pdb-file 2SRC.pdb --output ./2SRC-from-local --conservation
-```
-The argument ```--conservation``` is optional.
+## Run prediction for PDB ID
+* You should be inside a running Docker container.
+* Navigate to shared data folder.
+  ```bash
+  cd /data/host
+  ```
+* Start prediction computation.
+  Remove the ```--conservation``` argument if you do not want to use conservation. 
+  ```bash
+  python3 /opt/executor-p2rank/run_p2rank.py --pdb-code 2SRQ --output ./2SRC-prediction --conservation
+  ```
+  Once finished you can find you prediction in the ```2SRC-prediction``` directory.
 
-## How To: Use p2rank Docker to compute conservation
-First, we need to get FASTA sequence for a structure. 
-The following command downloads a FASTA sequence into the current directory.
-```
-wget https://www.rcsb.org/fasta/entry/2SRC
-```
-Start the docker using:
-```
-docker run -v {PATH-TO-DATABSE-DIRECTORY}:/data/conservation/blast-database -v $(pwd):/data/host -it --rm p2rank bash
-```
-Now we are inside the Docker container, so first, we navigate to the shared directory.
-```
-cd /data/host
-```
-Next, we can compute the conservation, keep in mind that you need the BLAST database for this step.
-```
-python3 /opt/conservation/conservation.py --input 2SRC --output 2SRC-conservation --working 2SRC-conservation-working
-```
+## Run prediction for a structure file
+* Make sure the structure file is in shared directory. 
+  The one from which you've started the Docker container.
+  We denote ```{STRUCTURE}``` relative path to the structure file.
+* Navigate to shared data folder.
+  ```bash
+  cd /data/host
+  ```
+  You should see your file here.
+* Start prediction computation.
+  Remove the ```--conservation``` argument if you do not want to use conservation. 
+  ```bash
+  python3 /opt/executor-p2rank/run_p2rank.py --file {STRUCTURE} --output ./prediction --conservation
+  ```
 
-
+[p2rank]: <https://github.com/rdk/p2rank>
 
 
 
