@@ -5,7 +5,7 @@ The files described below can also be found [here](https://github.com/cusbg/p2ra
 # PDB
 
 We start in an empty directory; the `../p2rank_2.4-beta.3.tar.gz` file is the P2Rank release we are going to use for the predictions, and `../../model-training/p2rank_2.4-beta.3/config/` and `../../model-training/p2rank_2.4-beta.3/models/` are directories in which appropriate P2Rank configurations and models, respectively, are found (for example, if these were previously prepared for this purpose and are not yet present in the latest P2Rank release). We set up P2Rank:
-```bash
+```shell
 cp ../p2rank_2.4-beta.3.tar.gz .
 tar xzf p2rank_2.4-beta.3.tar.gz
 rm p2rank_2.4-beta.3.tar.gz
@@ -17,7 +17,7 @@ cp --recursive ../../model-training/p2rank_2.4-beta.3/models/ .
 ```
 
 Next, we download the PDB archive (see [here](https://www.wwpdb.org/ftp/pdb-ftp-sites) for additional information):
-```bash
+```shell
 mkdir datasets
 cd datasets/
 rsync -rlpt -v -z --delete \
@@ -26,7 +26,7 @@ rsync.ebi.ac.uk::pub/databases/pdb/data/structures/divided/pdb/ \
 ```
 
 We then create a dataset file (`pdb.ds`) for further use and utilize P2Rank to extract protein sequences in FASTA format:
-```bash
+```shell
 for f in $(grep .ent.gz download-pdb.log)
 do
         echo pdb/${f} >> pdb.ds
@@ -70,13 +70,13 @@ for chunk_number, chunk_sequences in enumerate(sequence_chunks):
             f.write('>' + ';'.join(sequence_to_ids[sequence]) + '\n' + sequence + '\n')
 ```
 to find unique sequences and split them into chunks of 100 for parallel processing:
-```bash
+```shell
 cd datasets/
 ../../generate_chunks.py > chunks.log
 ```
 
 We now get to computing the conservation scores for individual chunk sequences. How you do this (*i.e.*, the specific commands) is completely dependent on the kind of computational infrastructure you are using. I was using [MetaCentrum](https://metavo.metacentrum.cz/en/index.html), so the instructions below are specific to it. First, I created an executable file `run_chunks.sh` in the `datasets/` directory with the following content:
-```bash
+```shell
 #!/bin/bash
 
 cd chunks/
@@ -95,7 +95,7 @@ done
 cd ../
 ```
 This script copies and starts the job specified in the file `run_chunk.sh` with the following content:
-```bash
+```shell
 #!/bin/bash
 #PBS -l select=1:ncpus=3:mem=8gb:scratch_local=30gb
 #PBS -l walltime=24:00:00
@@ -148,12 +148,12 @@ for conservation_file in conservation_files:
         copy(conservation_file, 'homs/{}.hom'.format(pdb_chain_id))
 ```
 We now call the script:
-```bash
+```shell
 ../../unpack_homs.py
 ```
 
 We are now finally ready to run the predictions:
-```bash
+```shell
 mkdir predictions
 cd ../
 for configuration in conservation_hmm default
@@ -170,7 +170,7 @@ AlphaFold DB downloads are split into multiple sections with different file stru
 ## Model organism proteomes (previously proteome-wide predictions)
 
 The complete script for performing P2Rank predictions for this dataset looks like this:
-```bash
+```shell
 #!/bin/bash
 
 # Set up P2Rank
@@ -223,7 +223,8 @@ do
 done
 ```
 The major difference from the PDB predictions is how we download the dataset. For this purpose, we need an additional regular file named `proteome_IDs` in our starting directory with the following content:
-```UP000000437_7955_DANRE
+```
+UP000000437_7955_DANRE
 UP000000559_237561_CANAL
 UP000000589_10090_MOUSE
 UP000000625_83333_ECOLI
@@ -250,7 +251,7 @@ Please note that the large-scale parallel conservation score calculations are no
 ## Swiss-Prot
 
 The Swiss-Prot predictions are again very similar to those above; the major difference is in how we download the dataset:
-```bash
+```shell
 #!/bin/bash
 
 # Set up P2Rank
