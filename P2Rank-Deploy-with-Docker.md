@@ -16,6 +16,9 @@ For Linux you need to make sure that the user 5988:5988 can write to shared dire
 If you want to use the pre-build version just replace ```executor-p2rank``` in all commands with ```ghcr.io/cusbg/executor-p2rank:main```.
 If you want to build the image yourself or you need to change the user please refer to following section.
 
+**Note**:
+If you are working on Windows machine with WSL we advice to use Docker from Windows instead of from WSL.
+
 ## Building from source
 * Clone git repository to empty directory.
   ```shell
