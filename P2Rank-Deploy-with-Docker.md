@@ -35,7 +35,7 @@ This tutorial is for HMMER based conservation pipeline.
   We denote the absolute path to this directory as ```{PATH-TO-CONSERVATION-DIRECTORY}```.
 * Now you need to start p2rank Docker image:
   ```bash
-  docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/hmm-based -it --rm executor-p2rank
+  docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/ -it --rm executor-p2rank
   ```
   Now you are inside the container.
 * Run script to download the conservation database.
@@ -55,7 +55,7 @@ Select and execute one of following command:
 docker run -v $(pwd):/data/host -it --rm executor-p2rank
 
 # To run with conservation.
-docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/hmm-based -v $(pwd):/data/host -it --rm executor-p2rank 
+docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/ -v $(pwd):/data/host -it --rm executor-p2rank 
 ```
 You can find your data in ```/data/host``` directory inside the Docker.
 It you are running from Linux, keep in mind that file system access right are in place.
