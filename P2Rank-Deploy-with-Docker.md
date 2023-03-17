@@ -8,6 +8,14 @@ What are you going to learn here:
   docker info
   ```
 
+## Using pre-build version
+You can utilize pre-builde version of Docker image.
+In this version the user is set to 5988:5988.
+This may not bother you when you run the container from Windows.
+For Linux you need to make sure that the user 5988:5988 can write to shared directories. 
+If you want to use the pre-build version just replace ```executor-p2rank``` in all commands with ```ghcr.io/cusbg/executor-p2rank:main```.
+If you want to build the image yourself or you need to change the user please refer to following section.
+
 ## Building from source
 * Clone git repository to empty directory.
   ```shell
