@@ -14,7 +14,7 @@ conservation_hmm.groovy` file is a simple P2Rank configuration we will use. The 
 The commands below are intended to be executed in the displayed order (note the `cd`s, *etc.*). It is assumed that the user is using a UNIX-like operating system with standard system utilities installed.
 
 We start with downloading and configuring P2Rank to utilize more memory (adjust the value based on your machine):
-```bash
+```console
 wget https://github.com/rdk/p2rank/releases/download/2.3/p2rank_2.3.tar.gz
 tar xzf p2rank_2.3.tar.gz
 rm p2rank_2.3.tar.gz
@@ -23,12 +23,12 @@ sed -i 's/2048m/8G/' prank
 ```
 
 Next, we download the datasets:
-```
+```console
 git clone https://github.com/rdk/p2rank-datasets.git
 ```
 
 We then set up the files needed for the conservation calculations:
-```bash
+```console
 mkdir conservation
 cd conservation/
 wget https://raw.githubusercontent.com/cusbg/prankweb/master/conservation/conservation_hmm/conservation_hmm.py
@@ -45,7 +45,7 @@ cd ../
 The `conservation_hmm.py` file is the "master" script performing the calculations. In this tutorial, we download two sequence databases (UniProtKB/Swiss-Prot and UniRef50) to perform the similarity searches against. We did this when training the model used in PrankWeb because we wanted to compare the performance of the models trained against the various databases. This is not normally necessary and a single database suffices, of course. Also note that the database files to which the URLs are pointing are updated over time; be sure to save the files used during training for further use.
 
 We next use the new P2Rank functionality to generate FASTA files with the sequences of the chains in the datasets:
-```bash
+```console
 cd ../
 for dataset in chen11 coach420 holo4k joined
 do
@@ -55,7 +55,7 @@ done
 Using this functionality to extract the sequences is extremely important as it assures that we calculate the conservation scores for the sequences as they are "seen" by P2Rank. Also note that we are using the `-masked` version of the command, as HMMER fails when nonalphabetic symbols are encountered in the sequences.
 
 Next, we calculate the conservation scores for the FASTA files we have created:
-```bash
+```console
 cd conservation/
 for dataset in chen11 coach420 holo4k joined
 do
@@ -76,7 +76,7 @@ done
 This command can take a *lot* of time (*i.e.*, weeks) depending on the size of your datasets and databases. We use a trick with the `no_spaces.fasta` file here because `conservation_hmm.py` has an issue with processing files containing spaces in their names. Using `--max_seqs 1000` leads to only 1,000 sequences being selected for the construction of a weighted multiple sequence alignment file; this results in greater stability and speed of the sequence weighting algorithm.
 
 The HMMER programs will calculate conservation scores even for positions containing many "gap" characters (typical for sequence termini or internal deletions). The conservation scores at these positions will frequently be very high, despite the positions not actually being conserved. We may thus want to "mask" these positions somehow. This is what we do next:
-```bash
+```console
 wget https://raw.githubusercontent.com/cusbg/prankweb/master/conservation/conservation_hmm/examples/mask_ic_file.py
 chmod +x mask_ic_file.py
 cd homs/
@@ -102,7 +102,7 @@ done
 The `mask_ic_file.py` script takes (in order) the file containing the original conservation scores, the file containing the per-position "gap" character frequencies, the name of the "masked" output file, a frequency threshold in the range <0.0, 1.0>, and the "masking" value (`-1000.0` here). The produced "masked" file will contain the original conservation scores at the positions where the respective "gap" character frequencies are at most the specified frequency threshold; other positions will contain the "masking" value. As we did not know the optimal frequency threshold when training our model, four values (0.3, 0.5, 0.7, 0.9) were tested.
 
 P2Rank has a quirky behavior where, when the chain identifier for a particular chain is blank (` `) in the PDB file, it looks for a conservation scores file with the chain identifier `A`. We thus have to "fix" the filenames:
-```bash
+```console
 for dataset in joined
 do
 	cd ${dataset}/
@@ -125,7 +125,7 @@ done
 Note that this should not be necessary when working with datasets containing PDB files downloaded directly from the PDB.
 
 We can now finally get to training the models:
-```bash
+```console
 cd ../../
 cp ../conservation_hmm.groovy config/
 for database in uniprot_sprot uniref50
@@ -140,7 +140,7 @@ done
 In our case, we trained 10 models for each combination of a sequence database and a frequency threshold. We use `chen11.ds` as the training dataset and `joined.ds` as the validation dataset. Please refer to the earlier tutorials (linked at the beginning of this page) for a detailed description of the `prank traineval` command and its options.
 
 We can now evaluate the performance of the new models on the `coach420.ds` and `holo4k.ds` datasets:
-```bash
+```console
 for dataset in coach420 holo4k
 do
 	for database in uniprot_sprot uniref50
@@ -157,7 +157,7 @@ done
 ```
 
 One should now go over the reported metrics and select the "best" model. In our case, we decided that the coverage of sequence space offered by the UniProtKB/Swiss-Prot database was insufficient, so we focused mainly on the models trained against the UniRef50 database (the latter models yielded better metrics anyways). Among these, the "masking" frequency threshold of 0.5 yielded the best results on average. We then inspected the performance of the 10 models trained with this combination of parameters and selected one to serve as the model to be used in PrankWeb:
-```bash
+```console
 cp new_models/uniref50/masked_50/runs/seed.45/FastRandomForest.model new_models/uniref50/masked_50/runs/seed.45/conservation_hmm.model
 ```
 This model yielded the highest values of the DCA\_4\_0 and DCA\_4\_2 metrics on the validation dataset. Please note that one normally selects the "best" model based on the results obtained on the validation dataset, and uses the testing datasets only to score the selected model in an unbiased way. In our case, we did not perform any model (hyperparameter) optimization which would improve the performance of the models on the `joined.ds` dataset specifically, and could have used the `coach420.ds` or `holo4k.ds` datasets to score the models directly. Importantly, in any case, the combination of the UniRef50 database and the "masking" frequency threshold of 0.5 yielded the best results on average for all three datasets used for validation or evaluation.
