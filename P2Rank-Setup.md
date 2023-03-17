@@ -17,7 +17,7 @@ In order to prepare p2rank and datasets just follow the steps below.
 * download [datasets] into the directory
 * wename datasets folder to ```datasets```
 * make sure you can run p2rank by using the following command in the directory: 
-```
+```console
 .\p2rank\prank --version
 ```
 If you got information about the p2rank version, congratulation you can run p2rank.
