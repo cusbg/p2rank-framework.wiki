@@ -11,12 +11,12 @@ In order to run p2rank, you need [Java] version 8 or newer.
 # Installation
 p2rank is distributed as a standalone application that does not require installation. 
 In order to prepare p2rank and datasets just follow the steps below.
-* Create a new directory
-* Download and unpack the [p2rank release] into the directory (this wiki uses 2.1 if not stated otherwise)
-* Rename the p2rank release directory to ```p2rank```
-* Download [datasets] into the directory
-* Rename datasets folder to ```datasets```
-* Make sure you can run p2rank by using the following command in the directory: 
+* create a new directory
+* download and unpack the [p2rank release] into the directory (this wiki uses 2.1 if not stated otherwise)
+* rename the p2rank release directory to ```p2rank```
+* download [datasets] into the directory
+* wename datasets folder to ```datasets```
+* make sure you can run p2rank by using the following command in the directory: 
 ```
 .\p2rank\prank --version
 ```
