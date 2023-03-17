@@ -72,7 +72,7 @@ Once you are done, you can exit the container using ```exit``` command.
 * Start prediction computation.
   Remove the ```--conservation``` argument if you do not want to use conservation. 
   ```bash
-  python3 /opt/executor-p2rank/run_p2rank.py --pdb-code 2SRC --output ./2SRC-prediction --conservation
+  /opt/executor-p2rank/run_p2rank.py --pdb-code 2SRC --output ./2SRC-prediction --conservation
   ```
   Once finished you can find you prediction in the ```2SRC-prediction``` directory.
 
@@ -88,7 +88,7 @@ Once you are done, you can exit the container using ```exit``` command.
 * Start prediction computation.
   Remove the ```--conservation``` argument if you do not want to use conservation. 
   ```bash
-  python3 /opt/executor-p2rank/run_p2rank.py --file {STRUCTURE} --output ./prediction --conservation
+  /opt/executor-p2rank/run_p2rank.py --file {STRUCTURE} --output ./prediction --conservation
   ```
 
 [p2rank]: <https://github.com/rdk/p2rank>
