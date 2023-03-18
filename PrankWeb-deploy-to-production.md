@@ -118,6 +118,12 @@ This file is responsible for synchronizing with PDB.
 docker run --rm -v /data:/data prankweb_administration python3 /opt/synchronization/run_synchronization.py --check-pdb --queue-limit=2 --server-directory /data/prankweb/predictions/v3-conservation-hmm --data /data/prankweb/funpdbe --p2rank-version=2.4
 ```
 
+The **prankweb_administration** Docker image is build from the **administration** directory using command.
+```shell
+docker build -f ./administration/Dockerfile -t prankweb_administration .
+```
+You may need to set build properties if you are not using the default user 5988:5988.
+
 ## Design decisions
 This sections comment on the main decision that we made regarding the deployment.
 
