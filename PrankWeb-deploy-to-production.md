@@ -120,9 +120,8 @@ docker run --rm -v /data:/data prankweb_administration python3 /opt/synchronizat
 
 The **prankweb_administration** Docker image is build from the **administration** directory using command.
 ```shell
-docker build -f ./administration/Dockerfile -t prankweb_administration .
+docker build --build-arg UID=1002 --build-arg GID=1002 -f ./administration/Dockerfile -t prankweb_administration .
 ```
-You may need to set build properties if you are not using the default user 5988:5988.
 
 ## Design decisions
 This sections comment on the main decision that we made regarding the deployment.
