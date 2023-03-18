@@ -128,9 +128,9 @@ You may need to set build properties if you are not using the default user 5988:
 This sections comment on the main decision that we made regarding the deployment.
 
 ### Use Docker
-Although it would be possible to install p2rank online and all its dependencies locally, we decide to employ Docker. 
-This forces us to keep the [Docker] image up-to-date.
-Besides, it also makes it easier to replicate the deployment on other servers.
+Although it would be possible to install prankweb and all its dependencies locally, we decide to employ Docker. 
+This forces us to keep the Docker image up-to-date and improve isolation of the environment.
+As a result it is easier to replicate the deployment on other servers.
 
 ### NginX behind NginX
 We decide to run an instance of NginX on the host. 
@@ -140,6 +140,3 @@ We are not aware of any issues with running two NginX instances in a row.
 
 This approach helps us to fully use prankweb Docker images.
 Also, it makes it possible to run multiple prankweb online instances. 
-
-[NginX]: <http://nginx.org/>
-[Docker]: <https://www.docker.com/>
