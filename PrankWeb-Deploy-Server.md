@@ -1,39 +1,120 @@
 This page describes how is prankweb deployed on our servers. 
 
-## Install
-* Make sure all is ready as for [Install With Docker](./PrankWeb-Deploy-Docker).
-* Prepare conservation data (BLAST database and HSSP), see [Install With Docker](./PrankWeb-Deploy-Docker) for more details.
+## Prankweb
+* Build images and create volumes as described in [install with docker](./PrankWeb-Deploy-Docker).
 * Run docker compose ```docker-compose -f docker-compose-prankweb.yml up -d```.
 * [Install NginX](http://nginx.org/en/linux_packages.html#Ubuntu) on the host machine. 
 * Configure NginX to proxy to the Docker.
 ```
 
-# Allow proxy or larger files as the structures can be quite big.
-client_max_body_size 2M;
+server {
+    listen 80;
+    listen [::]:80;
 
-location / {
-    # Return 503 if maintenance file exists.
-    if (-f $document_root/prankweb-maintenance) {
-        return 503;
+    server_name prankweb.cz;
+
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name v1.prankweb.cz;
+
+    location / {
+       proxy_pass http://195.113.21.80$uri$is_args$args;
+       proxy_set_header   Host             $host;
+       proxy_set_header   X-Real-IP        $remote_addr;
+       proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
+       proxy_pass_request_headers      on;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+
+    # SSL termination.
+    ssl_certificate /etc/letsencrypt/live/prankweb.cz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/prankweb.cz/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    index index.html;
+    root /data/;
+
+    server_name prankweb.cz;
+
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_busy_buffers_size 256k;
+
+    # Maximum size of request and thus structure.
+    client_max_body_size 2M;
+
+    location /www/ {
     }
 
-    proxy_pass http://127.0.0.1:8080$uri$is_args$args;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_pass_request_headers on;
+    # This section can be used to deploy different frontend.
+    # First we redirect all API calls to standard URL.
+    #location /www/prankweb-3.0.0/api/ {
+    #    rewrite ^/www/prankweb-3.0.0/api/(.*)$ https://prankweb.cz/api/$1  break;
+    #}
+    # Second we server the static content.
+    #location /www/prankweb-3.0.0/ {
+    #    try_files $uri $uri.html $uri/ =404;
+    #}
 
-    proxy_connect_timeout 600s;
-    proxy_send_timeout 600s;
-    proxy_read_timeout 600s;
-    send_timeout 600s;
-}
+    location / {
 
-# Specification of the maintenancefile.
-error_page 503 @maintenance;
-location @maintenance {
-    rewrite ^(.*)$ /prankweb-maintenance.html break;
+        # Support for maintenance page.
+        # Just create file /data/prankweb/maintenance
+        if (-f $document_root/prankweb/maintenance) {
+            return 503;
+        }
+
+        # Proxy to Docker container.
+        proxy_pass http://127.0.0.1:8020$uri$is_args$args;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_pass_request_headers on;
+        proxy_connect_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_read_timeout 600s;
+        send_timeout 600s;
+    }
+
+    error_page 503 @maintenance;
+    location @maintenance {
+        rewrite ^(.*)$ /prankweb/prankweb-maintenance.html break;
+    }
+
 }
+```
+
+## FunPDBe
+We employ Cron and scripts to automatically add predictions from PDB.
+
+The first is Crontab listing from **crontab -l**.
+```shell
+0,10,20,40,50 * * * * ~/prankweb-check-executions.sh >> /data/prankweb/funpdbe/update.log 2>&1
+30 7 * * * ~/prankweb-synchronize.sh >> /data/prankweb/funpdbe/update.log 2>&1
+```
+
+Content of **prankweb-check-executions.sh** file.
+This file is responsible for running prediction on prankweb instance.
+```shell
+#!/bin/bash
+docker run --rm -v /data:/data prankweb_administration python3 /opt/synchronization/run_synchronization.py --queue-limit=2 --server-directory /data/prankweb/predictions/v3-conservation-hmm --data /data/prankweb/funpdbe --p2rank-version=2.4
+```
+
+Content of **prankweb-synchronize.sh** file.
+This file is responsible for synchronizing with PDB.
+```
+#!/bin/bash
+docker run --rm -v /data:/data prankweb_administration python3 /opt/synchronization/run_synchronization.py --check-pdb --queue-limit=2 --server-directory /data/prankweb/predictions/v3-conservation-hmm --data /data/prankweb/funpdbe --p2rank-version=2.4
 ```
 
 ## Design decisions
