@@ -1,7 +1,7 @@
 This page describes how is prankweb deployed on our servers. 
 
 ## Prankweb
-* Build images and create volumes as described in [install with docker](./PrankWeb-Deploy-Docker).
+* Build images and create volumes as described in [install with docker](./rankWeb-deploy-with-Docker).
 * Run docker compose ```docker-compose -f docker-compose-prankweb.yml up -d```.
 * [Install NginX](http://nginx.org/en/linux_packages.html#Ubuntu) on the host machine. 
 * Configure NginX to proxy to the Docker.
