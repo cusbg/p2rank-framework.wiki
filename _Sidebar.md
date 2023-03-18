@@ -11,6 +11,6 @@
   * [Architecture](./PrankWeb-architecture)
   * [HTTP API](./PrankWeb-HTTP-API)
   * [Deploy with Docker](./PrankWeb-deploy-with-Docker)
-  * [Deploy to Production](./PrankWeb-deploy-to-server)
+  * [Deploy to Production](./PrankWeb-deploy-to-production)
   * [Deploy for Development](./PrankWeb-deploy-for-development)
   * [Import P2Rank predictions](./PrankWeb-import)
