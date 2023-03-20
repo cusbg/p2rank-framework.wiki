@@ -23,6 +23,8 @@ For example, you can start the Docker image with storing all data to current dir
 ```shell
 # Linux Shell 
 docker run -v $(pwd):/data/conservation/ -v $(pwd):/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
+```
+```PowerShell
 # Windows PowerShell
 docker run -v ${pwd}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
