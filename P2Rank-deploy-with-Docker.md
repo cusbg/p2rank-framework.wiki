@@ -19,9 +19,12 @@ If you want to build the image yourself or you need to change the user please re
 **Note**:
 If you are working on Windows machine with WSL we advice to use Docker from Windows instead of from WSL.
 
-For example using PowerShell you may start the Docker with following command:
+For example, you can start the Docker image with storing all data to current directory.
 ```shell
+# Linux Shell 
 docker run -v $(pwd):/data/conservation/ -v $(pwd):/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
+# Windows PowerShell
+docker run -v ${pwd}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
 
 ## Building from source
