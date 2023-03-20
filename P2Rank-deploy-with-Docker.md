@@ -28,6 +28,12 @@ docker run -v $(pwd):/data/conservation/ -v $(pwd):/data/host -it --rm ghcr.io/c
 # Windows PowerShell
 docker run -v ${pwd}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
+After download, Docker starts the container.
+You can now prepare conservation, just keep in mind that you need enough disc space (see [Prepare conservation](#Prepare-conservation) section).
+```shell
+/opt/hmm-based-conservation/download_database.py
+```
+Now you have the image ready and you can run predictions from [PDB code](#run-prediction-for-pdb-id) or [custom file](#run-prediction-for-a-structure-file).
 
 ## Building from source
 * Clone git repository to empty directory.
