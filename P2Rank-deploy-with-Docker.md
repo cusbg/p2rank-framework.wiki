@@ -76,13 +76,26 @@ This tutorial is for HMMER based conservation pipeline.
 ## Run the p2rank docker
 Now you are ready to enter the p2rank Docker image. 
 The easiest way is to mount the current directory into docker, so the local data can be shared between the Docker container and your host computer.
-Select and execute one of following command:
-```bash
-# To run without conservation.
-docker run -v $(pwd):/data/host -it --rm executor-p2rank
+Select and execute one of following command.
 
-# To run with conservation.
+To run without conservation stored in host file system.
+```bash
+# Linux Shell.
+docker run -v $(pwd):/data/host -it --rm executor-p2rank
+```
+```PowerShell
+# Windows PowerShell
+docker run -v -v ${pwd}:/data/host -it --rm executor-p2rank
+```
+To run with conservation stored in host file system.
+Just replace *{PATH-TO-CONSERVATION-DIRECTORY}* with absolute path to the conservation directory.
+```
+# Linux Shell.
 docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/ -v $(pwd):/data/host -it --rm executor-p2rank 
+```
+```PowerShell
+# Windows PowerShell
+docker run -v {PATH-TO-CONSERVATION-DIRECTORY}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
 You can find your data in ```/data/host``` directory inside the Docker.
 It you are running from Linux, keep in mind that file system access right are in place.
