@@ -1,53 +1,78 @@
 This page describe how you can run PrankWeb locally, we recommend using this only for developers.
-While this option can be used to run PrankWeb on server as well, we recommend using [Docker based deployment](./PrankWeb-Deploy-Docker) instead.
+We recommend using [Docker based deployment](./PrankWeb-Deploy-Docker) instead.
 
-The PrankWeb [consists of several components](./PrankWeb-Architecture).
-As a results it is possible to deploy only some components.
-In fact the recommended approach is to use Docker to run the whole environment.
+PrankWeb [consists of several components](./PrankWeb-Architecture), some or all of the components must be deployed.
+In fact the recommended approach is to use Docker to run all components.
 On the developer machine we suggest to prepare data/command to run particular component in isolation.
-
 In rest of this page, we describe how to deploy selected components in a standalone mode and how multiple components can be connected.
 Please keep in mind, that this setup requires manual modification of some files in the repository.
 
 ## API Gateway
-As this component is a configuration of Nginx, you need [Nginx](https://www.nginx.com/) instance to run it. 
+You need to run [Nginx](https://www.nginx.com/) with the configuration from this component. 
+As this acts only as API gate, you may not need this component.
 
 ## Frontend
 This component has configuration in ```frontend/server/configuration.js```. 
-Besides the port the two other properties can be used to set data source.
-In order to run this component in standalone mode you might delete the ```proxy-service``` property and set ```proxy-directory``` to directory with data. On the contrary, you may use the [running prankweb instance](https://prankweb.cz) as the ```proxy-service```.
+Besides the port the two other properties can be used to set data source, this can be local directory or remote server.
 
-If you are using ```proxy-directory```, the directory should contains folder ```database``` with subdirectories for given task definitions. For example ```v1```, ```v1-conservation```, etc..
-The content is the same as for ```\data\prankweb\task\database``` inside a Docker.
+Serving content from local directory allow you to run Frontend locally without the need to run any other component.
+The ```proxy-directory``` directory should contains folder ```database``` with subdirectories for given task definitions. 
+For example ```v1```, ```v1-conservation```, etc..
+The content is the same as for ```\data\prankweb\task\database``` inside the Docker image.
+Content of ```frontend/server/configuration.js```:
+```JavaScript
+module.exports = {
+  "port": 8075,
+  "proxy-directory": "../../data/database/",
+}
+```
 
-Once the configuration is ready you can navigate into the ```frontend``` directory and install dependencies using:
-```npm ci```
+Alternatively you can proxy all requests to a server, like [prankweb instance](https://prankweb.cz).
+You can use this to run Frontned with full API behind it.
+Content of ```frontend/server/configuration.js```:
+```JavaScript
+module.exports = {
+  "port": 8075,
+  "proxy-service": "https://prankweb.cz",
+}
+```
 
-Next you can run the frontend in development mode using:
-```npm run dev```
+Once the configuration is ready:
+* Navigate into the ```frontend``` directory
+* Install dependencies using
+  ```Shell
+  npm ci
+  ```
+* Run Frontend in development mode using:
+  ```Shell
+  npm run dev
+  ```
 
 You can now open your browser on localhost and port from the configuration (default: [http://localhost:8075](http://localhost:8075)) and you should see PrankWeb homepage.
 
-## Protein-utils
+## Java-tools
 This component is used by other scripts, you can run it from the command line.
-Please see ```runtime/run_p2rank_task.py``` for more information on how is the protein-utils executed.
+See [output_prankweb.py](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/output_prankweb.py#LL72-L98) for more information on how use this component.
 
-## Execution script
-The entry point for running predictions. Execution is done via Flower, RabbitMQ and Celery.
+## Executor-p2rank
+The entry point for running predictions.
+See [run_p2rank.py](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/run_p2rank.py) or [run_p2rank_task.py](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/run_p2rank_task.py).
+Using the entry points you can execute this component without any other component. 
 
-## Conservation pipeline
-The entry script is ```conservation/conservation.py```, this component has no tight integration to the rest of the application.
-It does require the BLAST database and other tools to be available. 
+If you want to run in the same way it runs in Docker image, you need to connect it to message broker using Celery, see [celery_p2rank.py](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/celery_p2rank.py).
 
-## P2Rank
-Can be executed and developed as described in [P2Rank](https://github.com/rdk/p2rank) repository.
+## Conservation pipelines
+Both conservations pipelines are implemented in Python.
+Yet they require several external tools, see [executor-p2rank/Dockerfile](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/Dockerfile) for more details.
 
-If you updated all the needed information, you should be able to easily run predictions without the conservation. 
-If you want to run predictions with conservation you need to provide all the tools and databases required by the conservation pipeline.
+## Web server
+You can run this component as a Python application, just install libraries. 
+Yet you man need to modify/remove connection to Celery broker in order to run it without celery. 
 
-
-
-
+## Celery
+It seems like Celery requires some additional configuration to run using Windows. 
+Thus we recommend running all Celery related components using Docker.
+This should not be necessary to develop the components, as the Celery is used only to start a task (call a Python function).
 
 
 
