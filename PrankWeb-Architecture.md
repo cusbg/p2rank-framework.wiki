@@ -1,7 +1,7 @@
 The idea behind the design is to have several components with smaller responsibilities, rather than one big component as in the [original version](https://github.com/jendelel/PrankWebApp).
 This should allow us to easily replace any component.
-Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component then a whole system.
-The following digram captures the main runtime components.
+Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component than a whole system.
+The following diagram captures the main runtime components.
 ```mermaid
 C4Component
 
