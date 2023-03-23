@@ -1,34 +1,104 @@
-The p2rank online architecture is [different](https://docs.google.com/presentation/d/1U7u9DCmhYnCVf4MeYWCwf2DeNKFhU5tZ6VsfXpCx3Fo/edit?usp=sharing) from the [original version](https://github.com/jendelel/PrankWebApp).
+The idea behind the design is to have several components with smaller responsibilities, rather than one big component as in the [original version](https://github.com/jendelel/PrankWebApp).
+This should allow us to easily replace any component.
+Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component then a whole system.
+The following digram captures the main runtime components.
+```mermaid
+C4Component
 
-The idea behind the design is to have several components with smaller responsibilities, rather than one big component. This should allow us to easily replace any component. Besides, it decreases the entry barrier for new developers, as it is easier to understand a single component then a whole system.   The components can be grouped into several groups mainly: *web-api-gateway* and *web-runtime*.
+Person(user, "User")
 
-[[images/architecture_v2.jpg]]
+Enterprise_Boundary("prankweb-boundary", "PrankWeb") {
 
-## web-api-gateway
-The web-api-gateway is responsible for handling incoming HTTP requests and serving all web application resources. In development mode, all this functionality can be covered by *frontend*. However, in production, we decide to use Nginx.  Reasons for using Nginx are:
- * NodeJs is not optimized to serve static resources.
- * We employ Nginx to use HTTPs.
- * We can use Nginx is more suitable as API gate (passing request) then NodeJs.
+  System_Boundary("executor-p2rank-boundary", "executor-p2rank") {
 
-### API gateway
-Serves *frontend* and proxy request to *web-runtime*. The communication is done via Flower, RabbitMQ and Celery.
+    Component("conservation/alignment", "Conservation Alignment")
 
-### frontend
-Frontend static files like images, CSS, HTML, JavaScript, etc. 
+    Component("conservation/hmm", "Conservation HMM")
 
-## web-runtime
-The web-runtime is responsible for executing p2rank and providing the result files.
+    Component("executor-p2rank", "Executor-p2rank", "", "Call other using shell.")
+    
+    Component("p2rank", "P2Rank")
 
-### execution script
-A single file component is responsible for running the task. The task is defined by a configuration and any user-provided files, the script is responsible for downloading any necessary content, selecting a chain, running conservation pipeline, and running p2rank itself.
+    Component("java-tools", "Java-tools")
 
-### protein-utils
-Handle manipulation with proteins files and p2rank result. p2rank Output results in CSV files which are hard to use by JavaScript, so this component makes the conversion. Next, it can extract sequence from a PDB file, so it can be used by conservation. In general, this component is a good candidate for extraction from this repository as a general tool for protein manipulation.
+    Rel("executor-p2rank", "rabbitmq", "")
 
-### conservation pipeline
-Pipeline responsible for running the conservation analysis. It consists of a script that calls multiple tools. The pipeline is mostly copied from another [repository](https://github.com/skodapetr/sequence-conservation).
+  }
 
-### p2rank
-The p2rank itself.
+  System_Boundary("gateway-boundary", "Gateway") {
+
+    Container("nginx", "NginX", "", "Proxy to other components.")
+
+    Component("frontend", "Frontend", "", "Served as a static file.")
+   
+    Rel("nginx", "flower", "")
+    Rel("nginx", "monitor", "")
+    Rel("nginx", "web-server", "")
+
+    Rel_Right("user", "nginx", "")
+
+  }
 
 
+  Container("flower", "Flower", "", "RabbitMQ monitoring.")
+
+  Component("monitor", "Monitor", "", "Listen for funPDBe messages.")
+
+  Container("rabbitmq", "RabbitMQ", "", "Message broker.")
+
+  Component("web-server", "Web-server")
+
+  Rel("web-server", "rabbitmq", "")
+
+}
+
+
+Enterprise_Boundary("pdb-boundary")  {
+  ContainerDb("pdb", "RCSB PDB")
+  Rel("executor-p2rank", "pdb", "")
+}
+
+
+Enterprise_Boundary("alphafold-boundary")  {
+  ContainerDb("alphafold", "Alphafold")
+  Rel("executor-p2rank", "alphafold", "")
+}
+
+UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="3")
+
+```
+
+## Runtime components
+* [Conservation](https://github.com/cusbg/prankweb/tree/main/conservation)
+  Contain conservation pipelines.
+* [Executor-p2rank](https://github.com/cusbg/prankweb/tree/main/executor-p2rank)
+  Perform execution of a single prediction task.
+  Calls other components using shell.
+* [Frontend](https://github.com/cusbg/prankweb/tree/main/frontend)
+  Web-pages used by gateway.
+* [Gateway](https://github.com/cusbg/prankweb/tree/main/gateway)
+  Gateway and proxy for HTTP access.
+* [Java-tools](https://github.com/cusbg/prankweb/tree/main/java-tools)
+  Wrap bio-java, used to produce output for PrankWeb.
+* [RabbitMQ](https://github.com/cusbg/prankweb/tree/main/rabbitmq)
+  Message broker for Celery.
+* [Web-server](https://github.com/cusbg/prankweb/tree/main/web-server)
+  API implementation, provide access to data create tasks.
+
+## Integration components
+* [Monitor](https://github.com/cusbg/prankweb/tree/main/monitor)
+  Listen for FunPDBe messages and notify Google Analytics.
+* [Synchronization](https://github.com/cusbg/prankweb/tree/main/synchronization)
+  Prepare predictions for FunPDBe. 
+
+## Maintenance components
+* [Administration](https://github.com/cusbg/prankweb/tree/main/administration)
+  Contains administration and maitenance related scripts.
+
+## Monitoring components
+* [Flower](https://github.com/cusbg/prankweb/tree/main/flower)
+  Provide overview of RabbitMQ.
+* [Grafana](https://github.com/cusbg/prankweb/tree/main/grafana)
+  Dashboard for Prometheus.
+* [Prometheus](https://github.com/cusbg/prankweb/tree/main/prometheus)
+  Collect information from other components, mostly Flower.
