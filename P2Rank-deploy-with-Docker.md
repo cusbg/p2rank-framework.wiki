@@ -22,11 +22,11 @@ If you are working on Windows machine with WSL we advice to use Docker from Wind
 For example, you can start the Docker image with storing all data to current directory.
 ```shell
 # Linux Shell 
-docker run -v $(pwd):/data/conservation/ -v $(pwd):/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
+docker run --pull=always -v $(pwd):/data/conservation/ -v $(pwd):/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
 ```PowerShell
 # Windows PowerShell
-docker run -v ${pwd}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
+docker run --pull=always -v ${pwd}:/data/conservation/ -v ${pwd}:/data/host -it --rm ghcr.io/cusbg/executor-p2rank:main
 ```
 After download, Docker starts the container.
 You can now prepare conservation, just keep in mind that you need enough disc space (see [Prepare conservation](#Prepare-conservation) section).
