@@ -38,7 +38,7 @@ What are you going to learn here:
 * Download conservation file(s) using following command this may take a while.
   Be aware that you need about 30GB of space.
   ```bash
-  docker compose run --rm executor python3 /opt/hmm-based-conservation/download_database.py
+  docker compose run --rm executor-p2rank python3 /opt/hmm-based-conservation/download_database.py
   ```
 * Finally, you can start the application using.
   ```bash
