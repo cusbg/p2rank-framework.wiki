@@ -1,5 +1,5 @@
 What are you going to learn here:
-* how to run prankweb locally using Docker compose
+* how to run PrankWeb locally using Docker compose
 
 ## Prerequisities
 * [Install Docker](https://docs.docker.com/get-docker/)
@@ -14,12 +14,13 @@ What are you going to learn here:
   git clone https://github.com/cusbg/prankweb.git .
   ```
 * Create Docker mounts.
-  Please update the paths to the ```tmp``` directory to reflect your setup.
+  Please update the paths to the ```tmp``` directory to reflect your setup (this setup means that for example the predictions will be saved to the `/tmp/predictions` directory on your computer).
   ```bash
   docker volume create --name prankweb_rabbitmq --opt type=none --opt device=/tmp/rabbitmq --opt o=bind
   docker volume create --name prankweb_conservation --opt type=none --opt device=/tmp/conservation --opt o=bind
   docker volume create --name prankweb_predictions --opt type=none --opt device=/tmp/predictions --opt o=bind
   docker volume create --name prankweb_services --opt type=none --opt device=/tmp/services --opt o=bind
+  docker volume create --name prankweb_docking --opt type=none --opt device=/tmp/docking --opt o=bind
   ```
   If you are running using Linux system, keep in mind that the directories must be writable for user 5988:5988.
   Alternatively variables ```UID``` and ```GID``` to specify user before building the images.
@@ -36,7 +37,7 @@ What are you going to learn here:
   docker compose build
   ```
 * Download conservation file(s) using following command this may take a while.
-  Be aware that you need about 30GB of space.
+  Be aware that you need about 30GB of space. Note that this is optional, but when not installed, conservation scores are not available.
   ```bash
   docker compose run --rm executor-p2rank python3 /opt/hmm-based-conservation/download_database.py
   ```
