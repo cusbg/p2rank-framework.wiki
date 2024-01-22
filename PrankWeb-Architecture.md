@@ -16,12 +16,16 @@ Enterprise_Boundary("prankweb-boundary", "PrankWeb") {
     Component("conservation/hmm", "Conservation HMM")
 
     Component("executor-p2rank", "Executor-p2rank", "", "Call other using shell.")
+
+    Component("executor-docking", "Executor-docking", "", "Call other using shell.")
     
     Component("p2rank", "P2Rank")
 
     Component("java-tools", "Java-tools")
 
     Rel("executor-p2rank", "rabbitmq", "")
+
+    Rel("executor-docking", "rabbitmq", "")
 
   }
 
@@ -73,6 +77,9 @@ UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="3")
   Contain conservation pipelines.
 * [Executor-p2rank](https://github.com/cusbg/prankweb/tree/main/executor-p2rank)
   Perform execution of a single prediction task.
+  Calls other components using shell.
+* [Executor-docking](https://github.com/cusbg/prankweb/tree/main/executor-docking)
+  Perform execution of a docking task.
   Calls other components using shell.
 * [Frontend](https://github.com/cusbg/prankweb/tree/main/frontend)
   Web-pages used by gateway.
