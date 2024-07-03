@@ -7,6 +7,7 @@ What are you going to learn here:
   ```shell
   docker info
   ```
+* WARNING: Note that this build will most likely not work with M1 Apple processors as the HMMer software does not support this processor architecture. [See this issue.](https://github.com/cusbg/prankweb/issues/146)
 
 ## Steps
 * Clone git repository to empty directory.
