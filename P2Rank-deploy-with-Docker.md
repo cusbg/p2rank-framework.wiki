@@ -7,9 +7,10 @@ What are you going to learn here:
   ```shell
   docker info
   ```
+* WARNING: Note that this build will most likely not work with M1 Apple processors as the HMMer software does not support this processor architecture. [See this issue.](https://github.com/cusbg/prankweb/issues/146)
 
 ## Using pre-build version
-You can utilize pre-builde version of Docker image.
+You can utilize pre-built version of Docker image.
 In this version the user is set to 5988:5988.
 This may not bother you when you run the container from Windows.
 For Linux you need to make sure that the user 5988:5988 can write to shared directories. 
