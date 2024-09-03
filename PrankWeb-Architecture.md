@@ -16,14 +16,20 @@ Enterprise_Boundary("prankweb-boundary", "PrankWeb") {
     Component("conservation/hmm", "Conservation HMM")
 
     Component("executor-p2rank", "Executor-p2rank", "", "Call other using shell.")
-
-    Component("executor-docking", "Executor-docking", "", "Call other using shell.")
     
     Component("p2rank", "P2Rank")
 
     Component("java-tools", "Java-tools")
 
     Rel("executor-p2rank", "rabbitmq", "")
+
+  }
+
+  System_Boundary("executor-docking-boundary", "executor-docking") {
+
+    Component("executor-docking", "Executor-docking", "", "Entry-point for the docking tasks.")
+    
+    Component("docking", "Docking (AutoDock Vina)")
 
     Rel("executor-docking", "rabbitmq", "")
 
