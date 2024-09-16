@@ -37,7 +37,8 @@ What are you going to learn here:
   ```shell
   docker compose build
   ```
-* Download conservation file(s) using following command this may take a while.
+* Optional step.
+  Download conservation file(s) using following command this may take a while.
   Be aware that you need about 30GB of space. Note that this is optional, but when not installed, conservation scores are not available.
   ```bash
   docker compose run --rm executor-p2rank python3 /opt/hmm-based-conservation/download_database.py
