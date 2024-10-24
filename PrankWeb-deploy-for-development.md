@@ -50,6 +50,15 @@ Once the configuration is ready:
 
 You can now open your browser on localhost and port from the configuration (default: [http://localhost:8075](http://localhost:8075)) and you should see PrankWeb homepage.
 
+Also, note that instead of the [prankweb.cz instance](https://prankweb.cz), you might [run the Docker](https://github.com/cusbg/p2rank-framework/wiki/PrankWeb-deploy-with-Docker) in background and proxy all requests to the running Docker containers by setting the following:
+
+```JavaScript
+module.exports = {
+  "port": 8075,
+  "proxy-service": "http://localhost:8020",
+}
+```
+
 ## Java-tools
 This component is used by other scripts, you can run it from the command line.
 See [output_prankweb.py](https://github.com/cusbg/prankweb/blob/main/executor-p2rank/output_prankweb.py#LL72-L98) for more information on how use this component.
