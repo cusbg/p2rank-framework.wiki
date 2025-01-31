@@ -35,6 +35,16 @@ Enterprise_Boundary("prankweb-boundary", "PrankWeb") {
 
   }
 
+  System_Boundary("executor-tunnels-boundary", "executor-tunnels") {
+
+    Component("executor-tunnels", "Executor-tunnels", "", "Entry-point for the tunnel tasks (MOLE).")
+    
+    Component("tunnels", "MOLE 2.5")
+
+    Rel("executor-tunnels", "rabbitmq", "")
+
+  }
+
   System_Boundary("gateway-boundary", "Gateway") {
 
     Container("nginx", "NginX", "", "Proxy to other components.")
@@ -86,6 +96,9 @@ UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="3")
   Calls other components using shell.
 * [Executor-docking](https://github.com/cusbg/prankweb/tree/main/executor-docking)
   Perform execution of a docking task.
+  Calls other components using shell.
+* [Executor-tunnels](https://github.com/cusbg/prankweb/tree/main/executor-tunnels)
+  Perform execution of a tunnels (MOLE) task.
   Calls other components using shell.
 * [Frontend](https://github.com/cusbg/prankweb/tree/main/frontend)
   Web-pages used by gateway.
