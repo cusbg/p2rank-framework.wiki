@@ -22,6 +22,7 @@ What are you going to learn here:
   docker volume create --name prankweb_predictions --opt type=none --opt device=/tmp/predictions --opt o=bind
   docker volume create --name prankweb_services --opt type=none --opt device=/tmp/services --opt o=bind
   docker volume create --name prankweb_docking --opt type=none --opt device=/tmp/docking --opt o=bind
+  docker volume create --name prankweb_tunnels --opt type=none --opt device=/tmp/tunnels --opt o=bind
   ```
   If you are running using Linux system, keep in mind that the directories must be writable for user 5988:5988.
   Alternatively variables ```UID``` and ```GID``` to specify user before building the images.
