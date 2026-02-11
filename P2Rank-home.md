@@ -5,6 +5,6 @@
 * [Conservation Feature](./P2Rank-Conservation)
 * [Custom Feature](./P2Rank-Custom-Feature)
 
-If you are interested in P2Rank it may also be worthwhile to take a look at other [P2Rank tutorials](https://github.com/rdk/p2rank/tree/develop/misc/tutorials).
+If you are interested in P2Rank it may also be worthwhile to take a look at other [P2Rank tutorials](https://github.com/rdk/p2rank/tree/develop/documentation).
 
 [P2Rank]: <https://github.com/rdk/p2rank>
